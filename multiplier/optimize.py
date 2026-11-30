@@ -24,7 +24,7 @@ def gamma_steps(dt, freq=30.0):
     return int(round(1000.0 / freq / dt))
 
 
-def build_problem(cfg, task, compiled=True, use_log=True):
+def build_problem(cfg, task, compiled=True, use_log=False):
     graph, network = build_multiplier_network(cfg)
     inputs = graph.pack_inputs(
         {"A": tf.constant(task.rates_A), "B": tf.constant(task.rates_B)}
@@ -93,6 +93,12 @@ def run(cfg, task, maxiter=200, n_starts=1, seed=0, verbose=True):
         result = minimize_lbfgsb(problem, maxiter=maxiter)
         phi_best = result.base.phi_best
         loss_best = result.base.loss_best
+        hist = getattr(result.base, "history", None) or []
+        if verbose and hist:
+            print(f"  loss0={hist[0]['loss']:.4f} -> best={loss_best:.4f} "
+                  f"({len(hist)} iters)")
+            for h in hist[:: max(1, len(hist) // 5)]:
+                print(f"    nit={h['nit']:4d} loss={h['loss']:.4f}")
     else:
         result = multistart(
             problem, n_starts=n_starts, maxiter=maxiter, seed=seed,

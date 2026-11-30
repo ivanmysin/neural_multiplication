@@ -15,14 +15,11 @@ import tensorflow as tf
 
 def von_mises_tuning(pref, kappa):
     """Нормированная (пик=1) фон-Мизесовская кривая по углу (градусы)."""
-    from scipy.special import i0
-
     k = float(kappa)
-    norm = float(i0(k))
 
     def f(theta_deg):
         th = np.deg2rad(np.asarray(theta_deg, dtype=np.float64) - pref)
-        return np.exp(k * np.cos(th)) / norm
+        return np.exp(k * (np.cos(th) - 1.0))
 
     return f
 
@@ -32,6 +29,16 @@ def linear_distance_tuning(d_max):
 
     def f(d):
         return np.clip(np.asarray(d, dtype=np.float64) / d_max, 0.0, 1.0)
+
+    return f
+
+
+def gaussian_distance_tuning(d_pref, sigma, d_max):
+    """Гауссова кривая расстояния (пик=1 в d_pref), нормирована на d_max."""
+
+    def f(d):
+        d = np.asarray(d, dtype=np.float64)
+        return np.exp(-0.5 * ((d - d_pref) / sigma) ** 2)
 
     return f
 
@@ -116,5 +123,5 @@ def make_task(
 
 def default_hd_distance_pairs(n_theta=6, n_d=4, d_max=1.0):
     th = np.linspace(0, 360, n_theta, endpoint=False)
-    d = np.linspace(0.15, 1.0, n_d) * d_max
+    d = np.linspace(0.05, 1.0, n_d) * d_max
     return np.array([[t, dd] for t in th for dd in d], dtype=np.float64)

@@ -30,20 +30,34 @@ def moving_average(x, window):
 
 
 class ProductObjective:
-    def __init__(self, target, mask, gamma_period_steps, population="E"):
+    def __init__(self, target, mask, gamma_period_steps, population="E",
+                 stab_weight=0.01, max_rate=150.0):
         self.target = tf.convert_to_tensor(target)
         self.mask = tf.convert_to_tensor(mask)
         self.window = int(gamma_period_steps)
         self.population = population
+        self.stab_weight = float(stab_weight)
+        self.max_rate = float(max_rate)
 
     def readout(self, predictions):
         rate = predictions.firing_rates[self.population]
         return moving_average(rate, self.window)
 
     def __call__(self, predictions, network):
+        rate = predictions.firing_rates[self.population]
         avg = self.readout(predictions)
-        err = avg - tf.cast(self.target, avg.dtype)
-        m = tf.cast(self.mask, avg.dtype)
+        dtype = avg.dtype
+        # защита от расходимости: нефинитные частоты -> большой конечный штраф
+        finite = tf.math.is_finite(avg)
+        avg = tf.where(finite, avg, tf.cast(1e3, dtype))
+        err = avg - tf.cast(self.target, dtype)
+        m = tf.cast(self.mask, dtype)
         m_b = tf.broadcast_to(m, tf.shape(err))
         denom = tf.reduce_sum(m_b) + 1e-12
-        return tf.reduce_sum(m_b * err**2) / denom
+        loss = tf.reduce_sum(m_b * err**2) / denom
+        # гладкий штраф за большие частоты (уводит от области расходимости)
+        if self.stab_weight > 0:
+            rate_f = tf.where(tf.math.is_finite(rate), rate, tf.cast(1e3, dtype))
+            excess = tf.nn.relu(rate_f - tf.cast(self.max_rate, dtype))
+            loss = loss + self.stab_weight * tf.reduce_mean(excess**2)
+        return loss

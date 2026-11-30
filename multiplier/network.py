@@ -48,7 +48,10 @@ def build_multiplier_network(cfg: MultiplierConfig):
     graph.declare_input("A", n_units=cfg.n_A)
     graph.declare_input("B", n_units=cfg.n_B)
 
-    E = IzhikevichMeanField(dt=cfg.dt, params=cfg.E_neuron, name="E")
+    E_params = dict(cfg.E_neuron)
+    if cfg.E_B_override is not None:
+        E_params["B"] = cfg.E_B_override
+    E = IzhikevichMeanField(dt=cfg.dt, params=E_params, name="E")
     PV = IzhikevichMeanField(dt=cfg.dt, params=cfg.PV_neuron, name="PV")
     graph.add_population("E", E)
     graph.add_population("PV", PV)
@@ -61,7 +64,7 @@ def build_multiplier_network(cfg: MultiplierConfig):
         SecondOrderSynapse(
             n_pre=cfg.n_B, n_post=cfg.n_E, dt=cfg.dt,
             params={
-                "gsyn_max": _p(cfg.g_BE, tw, 0.0, 20.0),
+                "gsyn_max": _p(cfg.g_BE, tw, cfg.g_BE_min, 10.0),
                 "tau1": cfg.tau1_ampa, "tau2": cfg.tau2_ampa,
                 "pconn": _ones(cfg.n_B, cfg.n_E), "e_r": cfg.e_r_exc_E,
             },
@@ -75,7 +78,7 @@ def build_multiplier_network(cfg: MultiplierConfig):
         NMDASynapse(
             n_pre=cfg.n_A, n_post=cfg.n_E, dt=cfg.dt,
             params={
-                "gsyn_max_nmda": _p(cfg.g_AE_nmda, tw, 0.0, 20.0),
+                "gsyn_max_nmda": _p(cfg.g_AE_nmda, tw, cfg.g_AE_min, 10.0),
                 "tau1_nmda": cfg.tau1_nmda, "tau2_nmda": cfg.tau2_nmda,
                 "Mgb": _p(cfg.Mgb, cfg.train_nmda_block, 0.1, 20.0),
                 "av_nmda": _p(cfg.av_nmda, cfg.train_nmda_block, 0.5, 30.0),
@@ -93,7 +96,7 @@ def build_multiplier_network(cfg: MultiplierConfig):
         SecondOrderSynapse(
             n_pre=cfg.n_E, n_post=cfg.n_E, dt=cfg.dt,
             params={
-                "gsyn_max": _p(cfg.g_EE, tw, 0.0, 20.0),
+                "gsyn_max": _p(cfg.g_EE, tw, 0.0, 10.0),
                 "tau1": cfg.tau1_ampa, "tau2": cfg.tau2_ampa,
                 "pconn": _ones(cfg.n_E, cfg.n_E), "e_r": cfg.e_r_exc_E,
             },
@@ -107,7 +110,7 @@ def build_multiplier_network(cfg: MultiplierConfig):
         SecondOrderSynapse(
             n_pre=cfg.n_E, n_post=cfg.n_PV, dt=cfg.dt,
             params={
-                "gsyn_max": _p(cfg.g_EPv, tw, 0.0, 20.0),
+                "gsyn_max": _p(cfg.g_EPv, tw, 0.0, 10.0),
                 "tau1": cfg.tau1_ampa, "tau2": cfg.tau2_ampa,
                 "pconn": _ones(cfg.n_E, cfg.n_PV), "e_r": cfg.e_r_exc_PV,
             },
@@ -121,7 +124,7 @@ def build_multiplier_network(cfg: MultiplierConfig):
         SecondOrderSynapse(
             n_pre=cfg.n_PV, n_post=cfg.n_E, dt=cfg.dt,
             params={
-                "gsyn_max": _p(cfg.g_PvE, tw, 0.0, 20.0),
+                "gsyn_max": _p(cfg.g_PvE, tw, 0.0, 10.0),
                 "tau1": cfg.tau1_gaba, "tau2": cfg.tau2_gaba,
                 "pconn": _ones(cfg.n_PV, cfg.n_E), "e_r": cfg.e_r_inh_E,
             },

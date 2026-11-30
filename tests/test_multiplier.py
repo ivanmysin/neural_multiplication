@@ -88,3 +88,52 @@ def test_gradient_taylor():
     s1 = report["slope_R1_median"]
     assert 0.8 < s0 < 1.2, f"R0 slope {s0} (expected ~1)"
     assert 1.7 < s1 < 2.3, f"R1 slope {s1} (expected ~2)"
+
+
+def test_task_generator_product():
+    from multiplier.task import (
+        make_task, von_mises_tuning, linear_distance_tuning,
+    )
+
+    fA = von_mises_tuning(0.0, 1.0)
+    fB = linear_distance_tuning(1.0)
+    # von Mises нормирована на пик=1
+    assert abs(float(fA(0.0)) - 1.0) < 1e-9
+    assert float(fA(180.0)) < 1.0
+    assert abs(float(fB(1.0)) - 1.0) < 1e-9
+    assert abs(float(fB(0.0)) - 0.0) < 1e-9
+
+    pairs = [[0.0, 1.0], [180.0, 0.5]]
+    task = make_task(pairs, fA, fB, dt=0.1, hold_ms=50.0, peak_out=20.0)
+    # целевая огибающая = peak_out * fA * fB на каждом сегменте
+    hs = task.hold_steps
+    for i, (x, y) in enumerate(pairs):
+        seg = task.target[0, i * hs : (i + 1) * hs, 0]
+        expected = 20.0 * float(fA(x)) * float(fB(y))
+        assert np.allclose(seg, expected), f"segment {i}: {seg[0]} vs {expected}"
+    # входы неотрицательны и модулированы гаммой (не постоянны)
+    assert np.all(task.rates_A >= 0) and np.all(task.rates_B >= 0)
+    assert task.rates_A.std() > 0
+
+
+@pytest.mark.slow
+def test_optimization_reduces_loss():
+    from multiplier.config import MultiplierConfig
+    from multiplier.task import (
+        make_task, von_mises_tuning, linear_distance_tuning,
+    )
+    from multiplier.optimize import build_problem
+    from neuraltide.optimization import minimize_lbfgsb
+
+    cfg = MultiplierConfig(dt=0.1, integrator="euler")
+    fA = von_mises_tuning(0.0, 2.0)
+    fB = linear_distance_tuning(1.0)
+    pairs = [[0.0, 0.4], [0.0, 0.9], [120.0, 0.4], [120.0, 0.9]]
+    task = make_task(pairs, fA, fB, dt=cfg.dt, hold_ms=80.0,
+                     n_A=cfg.n_A, n_B=cfg.n_B, n_E=cfg.n_E)
+    problem, space, network = build_problem(cfg, task, compiled=True)
+    loss0 = float(problem.evaluate().loss)
+    result = minimize_lbfgsb(problem, maxiter=40)
+    loss1 = float(result.base.loss_best)
+    assert np.isfinite(loss1), "optimization diverged to NaN"
+    assert loss1 < loss0, f"loss did not decrease: {loss0} -> {loss1}"

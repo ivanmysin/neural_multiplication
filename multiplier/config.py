@@ -20,8 +20,8 @@ def _mec_lv_pyramidal() -> dict:
         "A": 0.0002,
         "B": -16.137075111163625,
         "W_jump": 19.0,
-        "Delta_I": {"value": 10.0, "trainable": True, "min": 0.5, "max": 60.0},
-        "I_ext": {"value": 60.0, "trainable": True, "min": -50.0, "max": 400.0},
+        "Delta_I": {"value": 10.0, "trainable": True, "min": 0.5, "max": 40.0},
+        "I_ext": {"value": 60.0, "trainable": True, "min": -50.0, "max": 200.0},
     }
 
 
@@ -67,7 +67,7 @@ class MultiplierConfig:
     tau2_nmda: float = 40.0
     Mgb: float = 3.0
     av_nmda: float = 5.0
-    v_ref: float = 0.1
+    v_ref: float = 0.2
 
     # Времена альфа-синапсов (SecondOrder), мс.
     tau1_ampa: float = 1.0
@@ -80,6 +80,13 @@ class MultiplierConfig:
 
     integrator: str = "rk4"        # euler | heun | rk4
     integration_mode: str = "network"  # network | split
+
+    # Переопределение B (нС) для E: hippocampome b<0 хрупкий в mean-field.
+    # None -> использовать hippocampome значение; >0 -> стабильная адаптация.
+    E_B_override: float | None = None
+    # Минимумы проводимостей входов (запрет «отключения» одного из входов).
+    g_BE_min: float = 0.1
+    g_AE_min: float = 0.1
 
     @property
     def e_r_exc_E(self) -> float:

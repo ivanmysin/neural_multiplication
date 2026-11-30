@@ -15,7 +15,8 @@ import tensorflow as tf
 import neuraltide.config
 from multiplier.config import MultiplierConfig
 from multiplier.task import (
-    make_task, von_mises_tuning, linear_distance_tuning, default_hd_distance_pairs,
+    make_task, von_mises_tuning, linear_distance_tuning,
+    gaussian_distance_tuning, default_hd_distance_pairs,
 )
 from multiplier.optimize import build_problem, evaluate_product, run
 
@@ -30,9 +31,13 @@ def main():
     ap.add_argument("--n-starts", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--test-frac", type=float, default=0.3)
-    ap.add_argument("--kappa-hd", type=float, default=2.0)
+    ap.add_argument("--kappa-hd", type=float, default=1.0)
+    ap.add_argument("--dist-type", type=str, default="linear",
+                    choices=["linear", "gaussian"])
     ap.add_argument("--integrator", type=str, default="euler")
     ap.add_argument("--mode", type=str, default="network")
+    ap.add_argument("--e-b", type=float, default=None,
+                    help="override E adaptation B (nS); >0 for stable mean-field")
     ap.add_argument("--out", type=str, default="results/run")
     args = ap.parse_args()
 
@@ -40,9 +45,12 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     cfg = MultiplierConfig(dt=args.dt, integrator=args.integrator,
-                           integration_mode=args.mode)
+                           integration_mode=args.mode, E_B_override=args.e_b)
     fA = von_mises_tuning(0.0, args.kappa_hd)
-    fB = linear_distance_tuning(1.0)
+    if args.dist_type == "gaussian":
+        fB = gaussian_distance_tuning(0.5, 0.25, 1.0)
+    else:
+        fB = linear_distance_tuning(1.0)
     pairs = default_hd_distance_pairs(args.n_theta, args.n_d)
 
     rng = np.random.default_rng(args.seed)
