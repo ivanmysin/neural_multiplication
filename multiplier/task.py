@@ -77,8 +77,12 @@ def make_task(
     n_A=1,
     n_B=1,
     n_E=1,
+    steady=False,
 ):
     """Собирает таймлайн из сегментов (по одному на пару), с гамма-входом.
+
+    steady=True -> постоянные входы (без гамма-модуляции) для изоляции
+    стационарного механизма умножения.
 
     target/mask broadcast-формы [1,T,1] (n_E=1 по умолчанию).
     """
@@ -87,7 +91,10 @@ def make_task(
     T = hold_steps * len(pairs)
     t = np.arange(T, dtype=np.float64) * dt
 
-    gamma = gamma_envelope(t, gamma_freq, gamma_kappa)  # [T], пик=1
+    if steady:
+        gamma = np.ones(T, dtype=np.float64)
+    else:
+        gamma = gamma_envelope(t, gamma_freq, gamma_kappa)  # [T], пик=1
 
     a_amp = np.empty(T)
     b_amp = np.empty(T)

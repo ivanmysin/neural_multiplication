@@ -87,6 +87,9 @@ class MultiplierConfig:
     # Минимумы проводимостей входов (запрет «отключения» одного из входов).
     g_BE_min: float = 0.1
     g_AE_min: float = 0.1
+    # Минимумы Mg-блока (запрет «ослабления» гейтинга до аддитивного драйва).
+    Mgb_min: float = 0.1
+    v_ref_min: float = -0.5
 
     @property
     def e_r_exc_E(self) -> float:

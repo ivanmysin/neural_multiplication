@@ -38,6 +38,12 @@ def main():
     ap.add_argument("--mode", type=str, default="network")
     ap.add_argument("--e-b", type=float, default=None,
                     help="override E adaptation B (nS); >0 for stable mean-field")
+    ap.add_argument("--steady", action="store_true",
+                    help="constant inputs (no gamma) to isolate steady-state mechanism")
+    ap.add_argument("--g-ee", type=float, default=None, help="initial E->E gsyn")
+    ap.add_argument("--g-pve", type=float, default=None, help="initial PV->E gsyn")
+    ap.add_argument("--mgb-min", type=float, default=None, help="min Mg block (force gating)")
+    ap.add_argument("--vref-min", type=float, default=None, help="min NMDA v_ref")
     ap.add_argument("--out", type=str, default="results/run")
     args = ap.parse_args()
 
@@ -46,6 +52,14 @@ def main():
 
     cfg = MultiplierConfig(dt=args.dt, integrator=args.integrator,
                            integration_mode=args.mode, E_B_override=args.e_b)
+    if args.g_ee is not None:
+        cfg.g_EE = args.g_ee
+    if args.g_pve is not None:
+        cfg.g_PvE = args.g_pve
+    if args.mgb_min is not None:
+        cfg.Mgb_min = args.mgb_min
+    if args.vref_min is not None:
+        cfg.v_ref_min = args.vref_min
     fA = von_mises_tuning(0.0, args.kappa_hd)
     if args.dist_type == "gaussian":
         fB = gaussian_distance_tuning(0.5, 0.25, 1.0)
@@ -61,9 +75,9 @@ def main():
     print(f"train={len(train_pairs)} test={len(test_pairs)} pairs")
 
     train_task = make_task(train_pairs, fA, fB, dt=cfg.dt, hold_ms=args.hold_ms,
-                           n_A=cfg.n_A, n_B=cfg.n_B, n_E=cfg.n_E)
+                           n_A=cfg.n_A, n_B=cfg.n_B, n_E=cfg.n_E, steady=args.steady)
     test_task = make_task(test_pairs, fA, fB, dt=cfg.dt, hold_ms=args.hold_ms,
-                          n_A=cfg.n_A, n_B=cfg.n_B, n_E=cfg.n_E)
+                          n_A=cfg.n_A, n_B=cfg.n_B, n_E=cfg.n_E, steady=args.steady)
 
     problem, space, network, phi_best, train_metrics = run(
         cfg, train_task, maxiter=args.maxiter, n_starts=args.n_starts,

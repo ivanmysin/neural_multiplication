@@ -80,11 +80,11 @@ def build_multiplier_network(cfg: MultiplierConfig):
             params={
                 "gsyn_max_nmda": _p(cfg.g_AE_nmda, tw, cfg.g_AE_min, 10.0),
                 "tau1_nmda": cfg.tau1_nmda, "tau2_nmda": cfg.tau2_nmda,
-                "Mgb": _p(cfg.Mgb, cfg.train_nmda_block, 0.1, 20.0),
+                "Mgb": _p(cfg.Mgb, cfg.train_nmda_block, cfg.Mgb_min, 20.0),
                 "av_nmda": _p(cfg.av_nmda, cfg.train_nmda_block, 0.5, 30.0),
                 "pconn_nmda": _ones(cfg.n_A, cfg.n_E),
                 "e_r_nmda": cfg.e_r_exc_E,
-                "v_ref": _p(cfg.v_ref, cfg.train_nmda_block, -0.5, 1.0),
+                "v_ref": _p(cfg.v_ref, cfg.train_nmda_block, cfg.v_ref_min, 1.0),
             },
         ),
         src="A", tgt="E",
