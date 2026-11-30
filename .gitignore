@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# TensorFlow / experiments
+logs/
+checkpoints/
+*.h5
+*.hdf5
+runs/
+results/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
