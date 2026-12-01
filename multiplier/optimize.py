@@ -87,6 +87,35 @@ def evaluate_product(problem, task):
     }
 
 
+def _manual_multistart(problem, n_starts, maxiter, seed):
+    """Обход бага neuraltide sample_phi0s (TrackedList): семплируем φ0 вручную."""
+    rng = np.random.default_rng(seed)
+    lo, hi = problem.bounds_phi()
+    lo = np.asarray(lo, dtype=np.float64).ravel()
+    hi = np.asarray(hi, dtype=np.float64).ravel()
+    phi_cur = np.asarray(problem.pack(), dtype=np.float64).ravel()
+    best_phi = phi_cur.copy()
+    best_loss = float(problem.evaluate().loss)
+    print(f"  multistart baseline loss={best_loss:.4f}")
+    for i in range(n_starts):
+        u = rng.random(len(phi_cur))
+        finite = np.isfinite(lo) & np.isfinite(hi)
+        phi_start = np.where(
+            finite, lo + u * (hi - lo),
+            phi_cur + rng.normal(0.0, 0.3, len(phi_cur)),
+        )
+        try:
+            res = minimize_lbfgsb(problem, phi0=phi_start, maxiter=maxiter)
+            l = float(res.base.loss_best)
+            print(f"  start {i}: loss={l:.4f}")
+            if np.isfinite(l) and l < best_loss:
+                best_loss = l
+                best_phi = np.asarray(res.base.phi_best, dtype=np.float64).ravel()
+        except Exception as e:  # noqa: BLE001
+            print(f"  start {i} failed: {e}")
+    return best_phi, best_loss
+
+
 def run(cfg, task, maxiter=200, n_starts=1, seed=0, verbose=True):
     problem, space, network = build_problem(cfg, task, compiled=True)
     if n_starts <= 1:
@@ -100,12 +129,7 @@ def run(cfg, task, maxiter=200, n_starts=1, seed=0, verbose=True):
             for h in hist[:: max(1, len(hist) // 5)]:
                 print(f"    nit={h['nit']:4d} loss={h['loss']:.4f}")
     else:
-        result = multistart(
-            problem, n_starts=n_starts, maxiter=maxiter, seed=seed,
-            design="sobol",
-        )
-        phi_best = result.phi_best
-        loss_best = result.loss_best
+        phi_best, loss_best = _manual_multistart(problem, n_starts, maxiter, seed)
     space.apply_to_model(space.unpack(phi_best))
     metrics = evaluate_product(problem, task)
     if verbose:

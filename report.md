@@ -164,6 +164,24 @@ E→E (TM-синапс), без внешних входов, горизонт 10
 
 **Серьёзность:** низкая (граничные случаи API).
 
+## 8. ✅ multistart: sample_phi0s падает на list- границах (TrackedList)
+
+**Файл:** `neuraltide/optimization/strategies.py`, `sample_phi0s` (строка 258).
+
+`theta = lo + u * (hi - lo)` — `lo`/`hi` приходят как `TrackedList` (list-значения
+min/max из parameter_spec, напр. Conductance shape (1,1)), а не numpy-скаляры.
+Вычитание `hi - lo` для `TrackedList` не определено →
+`TypeError: unsupported operand type(s) for -: 'TrackedList' and 'TrackedList'`.
+
+Репро: любой `multistart(problem, method="sobol")` на сети, где обучаемые
+параметры имеют list-граниы (обычный случай для синаптических gsyn_max).
+Ветка `log_uniform` (строка 255) использует `np.log(lo)` — тоже упадёт на list.
+
+**Обход:** ручной мультистарт (семплировать φ0 в границах через `np.asarray`
+и запускать `minimize_lbfgsb` из каждой точки).
+
+**Серьёзность:** высокая (ломает заявленный multistart-функционал).
+
 ---
 
 ## Результаты прогона тестов пакета
