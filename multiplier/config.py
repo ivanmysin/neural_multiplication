@@ -53,8 +53,8 @@ class MultiplierConfig:
     PV_neuron: dict = field(default_factory=_mec_lii_basket)
 
     # Безразмерные проводимости (gsyn*) и реверсы (e_r*) для целевой популяции.
-    # B->E (AMPA), E->E (recurrent), E->PV (AMPA): возбуждающие, e_r*=1.0.
-    g_BE: float = 1.0
+    # B->E AMPA: только субпороговая деполяризация (снимает Mg-блок, не спайкует)
+    g_BE: float = 0.5
     g_EE: float = 0.5
     g_EPv: float = 1.0
     # PV->E (GABA): e_r* в единицах E = (-75 - V_rest_E)/|V_rest_E|.
@@ -62,12 +62,17 @@ class MultiplierConfig:
     e_r_inh_E: float = -0.128
 
     # A->E NMDA (в единицах E).
-    g_AE_nmda: float = 1.0
+    # Mg-блок: физиологические параметры Jahr-Stevens в безразмерных координатах
+    # v (v = (V_mV - V_rest)/|V_rest|, V_rest=-66.5 мВ):
+    #   block(v) = 1/(1+62*exp(-4.12*v)) — при v=0 (покой) блок=1.6% (закрыт),
+    #   при v=0.3 (20 мВ выше покоя) — 5.3%, при v=0.5 (порог) — 11%.
+    # Мultiplicative gain: I_NMDA ∝ A * block(v(B)) ≈ A*B в линейном участке.
+    g_AE_nmda: float = 8.0
     tau1_nmda: float = 2.0
     tau2_nmda: float = 40.0
-    Mgb: float = 3.0
-    av_nmda: float = 5.0
-    v_ref: float = 0.2
+    Mgb: float = 62.0
+    av_nmda: float = 4.12
+    v_ref: float = 0.0
 
     # Времена альфа-синапсов (SecondOrder), мс.
     tau1_ampa: float = 1.0
@@ -87,9 +92,11 @@ class MultiplierConfig:
     # Минимумы проводимостей входов (запрет «отключения» одного из входов).
     g_BE_min: float = 0.1
     g_AE_min: float = 0.1
-    # Минимумы Mg-блока (запрет «ослабления» гейтинга до аддитивного драйва).
-    Mgb_min: float = 0.1
-    v_ref_min: float = -0.5
+    # Минимумы Mg-блока: держать гейтинг физиологическим (запрет «ослабления»
+    # до аддитивного драйва). Mgb>=30 обеспечивает block(rest)<=3%.
+    Mgb_min: float = 30.0
+    v_ref_min: float = -0.1
+    v_ref_max: float = 0.2
 
     @property
     def e_r_exc_E(self) -> float:
