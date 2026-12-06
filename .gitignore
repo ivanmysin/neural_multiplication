@@ -20,3 +20,6 @@ results/
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Large simulation data (regenerable)
+data/*.npz
