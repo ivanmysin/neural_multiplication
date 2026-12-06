@@ -18,8 +18,9 @@ echo "[3/6] статейная аппроксимация (product of marginals)
 echo "[4/6] FP-симуляция конъюнктивных клеток"
 "$PY" sim/fp_sim.py
 
-echo "[5/6] рисунки: траектория, FP vs analytic"
+echo "[5/6] рисунки: траектория, tuning-кривые, статейные карты, FP vs analytic"
 "$PY" sim/plot_trajectory.py
+"$PY" sim/make_figures.py
 "$PY" sim/plot_fp.py
 
 echo "[6/6] готово. См. data/fp_metrics.json, figures/fp_vs_analytic.png"
