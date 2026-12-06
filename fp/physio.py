@@ -92,7 +92,7 @@ class PhysioParams:
     # сведение LIF: отражающая граница на V_reset). Это согласуется с
     # аналитической формулой Брюнеля (проверено: <1 % при σ_V≥2 мВ).
     V_min: float = float("nan")   # nan => используем V_reset
-    dV: float = 0.05
+    dV: float = 0.02
 
     # --- дополнительные потенциал-зависимые проводимости (обобщение) ---
     # список кортежей (g_mS, E_rev, callable(V)->доля открытых каналов)
@@ -233,13 +233,27 @@ def stationary(V, a, D, V_reset: float, tau_rp: float):
     psi = np.zeros(n)
     psi[1:] = np.cumsum(0.5 * (a[1:] + a[:-1]) * dV) / D
 
-    # logG_i = log( ∫_{V_i}^{Vθ} e^{-psi(w)} dw )  ~ logsumexp_{j>i}(-psi_j + log dV)
+    # logG_i = log( ∫_{V_i}^{Vθ} e^{-psi(w)} dw ) — трапеции в лог-пространстве.
+    #
+    #   ∫_{V_i}^{Vθ} e^{-psi} ≈ dV*( e^{-psi_i}/2 + S_i + e^{-psi_{n-1}}/2 ),
+    #   S_i = Σ_{j=i+1}^{n-2} e^{-psi_j}.
+    #   = dV*( S_i + (e^{-psi_i}+e^{-psi_{n-1}})/2 ).
+    # Считаем в лог-шкале: сдвиг m = max(-psi), w_j = exp(-psi_j - m) ∈ (0,1].
     neg = -psi
+    m_tail = float(np.max(neg))                     # max(-psi)
+    w = np.exp(np.minimum(neg - m_tail, 0.0))       # ∈ (0,1], без overflow
+    cum = np.cumsum(w[::-1])[::-1]                  # cum[i] = Σ_{j>=i} w_j
+    # S_i = Σ_{j=i+1}^{n-2} w_j = cum[i+1] - w_{n-1}
+    S_i = np.empty(n)
+    S_i[:-1] = cum[1:] - w[-1]
+    S_i[-1] = 0.0
+    # трапеции в масштабированных единицах
+    trap = S_i + 0.5 * (w + w[-1])
+    trap = np.maximum(trap, 0.0)
     logG = np.full(n, -np.inf)
-    acc = -np.inf
-    for i in range(n - 1, -1, -1):
-        logG[i] = acc
-        acc = np.logaddexp(acc, neg[i] + np.log(dV))
+    pos = trap > 0.0
+    with np.errstate(divide="ignore"):
+        logG[pos] = np.log(trap[pos]) + np.log(dV) + m_tail
 
     logR = psi + logG              # log R(V), с точностью до -log D
     finite = np.isfinite(logR)
@@ -309,10 +323,20 @@ def mean_block(P, V, dV, p: PhysioParams) -> float:
 
 def simulate_dynamic(rate_A_t, rate_B_t, p: PhysioParams, dt: float = 0.02,
                      t0_state=None, mode_A: str = "nmda", rate_G_t=None):
-    """Явно-неявная схема по времени. Возвращает массив частот (Гц).
+    """Динамика во времени: полностью неявная upwind конечно-объёмная схема.
 
-    Диффузия — неявно (трехдиагональная прогонка), адвекция — upwind явно.
-    Шаг dt в мс. Длина входа задаёт длительность.
+    Схема (backward Euler + upwind-адвекция + центральная диффузия):
+
+        (I − dt·L) P^{n+1} = P^n + dt·ν(t−τ_rp)·e_reset/ΔV,
+
+    где `L` — оператор `dP/dt = L P` (адвекция + диффузия, §2.3). Матрица
+    `I − dt·L` — **M-матрица**: диагональ >0, внедиагональные ≤0, обратная
+    неотрицательна. Поэтому схема **безусловно устойчива** (любое CFL/Куранте,
+    включая большие скорости и малый dt) и **сохраняет массу** и положительность.
+    Это важно именно для больших скоростей животного (см. §3.8), где явная
+    схема расходится.
+
+    Возвращает (частоты Гц, финальное состояние (P, p_r, nu_hist)).
     """
     V, dV, n = _grid(p)
     a_rate = np.asarray(rate_A_t, dtype=float)
@@ -322,67 +346,57 @@ def simulate_dynamic(rate_A_t, rate_B_t, p: PhysioParams, dt: float = 0.02,
         rate_G_t = np.zeros(T)
     rate_G_t = np.asarray(rate_G_t, dtype=float)
 
-    # начальное распределение — гаусс вокруг E_L
     if t0_state is None:
         sig0 = 2.0
         P = np.exp(-0.5 * ((V - p.E_L) / sig0) ** 2)
-        P[0] = P[1]
-        P[-1] = 0.0
         P /= np.sum(P) * dV
+        P[-1] = 0.0
         p_r = 0.0
         nu_hist = np.zeros(max(1, int(round(p.tau_rp / dt))))
     else:
         P, p_r, nu_hist = t0_state
 
-    n_rp = nu_hist.size
     D = p.D
-    lam = D * dt / dV ** 2  # число диффузии (неявно -> без ограничения)
-
-    # Трехдиагональная матрица для неявной диффузии:
-    #  -lam P_{i-1} + (1+2lam) P_i - lam P_{i+1} = rhs_i
-    ab = np.zeros((3, n))
-    ab[0, 1:] = -lam
-    ab[1, :] = 1.0 + 2.0 * lam
-    ab[2, :-1] = -lam
-    # отражающая граница слева: P_{-1} = P_0 => диагональ 1+lam
-    ab[1, 0] = 1.0 + lam
-    # поглощающий порог справа: P_{n-1}^{n+1} = 0
-    ab[1, -1] = 1.0
-    ab[2, -2] = 0.0
+    i_res = int(round((p.V_reset - V[0]) / dV))
+    i_res = min(max(i_res, 0), n - 2)
 
     nu_out = np.zeros(T)
     for t in range(T):
         s_A, s_B, s_G = synaptic_fractions(a_rate[t], b_rate[t], p, rate_G_t[t])
         a = drift(V, p, s_A=s_A, s_B=s_B, s_G=s_G, mode_A=mode_A)  # мВ/мс
 
-        # --- явная upwind-адвекция: J_{i+1/2} = a_face * P_upwind ---
-        a_face = 0.5 * (a[1:] + a[:-1])
-        P_up = np.where(a_face >= 0.0, P[:-1], P[1:])
-        J = a_face * P_up                     # [n-1]
-        adv = np.zeros(n)
-        adv[1:-1] = -(J[1:] - J[:-1]) / dV
-        adv[0] = -J[0] / dV
-        adv[-1] = -J[-1] / dV
-        # Поток через порог: адвекция (если дрейф вверх) + диффузия
-        # J = a_face*P_up + D*(P[-2]-P[-1])/dV, P[-1]=0.
-        J_out = a_face[-1] * P_up[-1] + D * P[-2] / dV
-        nu_now = np.zeros(1)
-        nu_now[0] = max(J_out, 0.0)
+        low, diag, up = _flux_operator(V, a, D, dV)   # L: dP/dt = L P
 
-        rhs = P + dt * adv
-        # реинжекция задержанного потока в точку сброса
-        i_res = int(round((p.V_reset - V[0]) / dV))
-        i_res = min(max(i_res, 0), n - 2)
+        # (I - dt L) — трёхдиагональная, M-матрица
+        ab = np.zeros((3, n))
+        ab[0, 1:] = -dt * up[:-1]
+        ab[1, :] = 1.0 - dt * diag
+        ab[2, :-1] = -dt * low[1:]
+        # поглощающий порог: P(V_th) = 0
+        ab[0, -1] = 0.0
+        ab[1, -1] = 1.0
+        ab[2, -2] = 0.0
+
+        rhs = P.copy()
         nu_del = nu_hist[0]
         rhs[i_res] += dt * nu_del / dV
-        # поглощающий порог
         rhs[-1] = 0.0
 
-        P = solve_banded((1, 1), ab, rhs)
-        P = np.maximum(P, 0.0)
-        P[-1] = 0.0
+        P_new = solve_banded((1, 1), ab, rhs)
+        P_new = np.maximum(P_new, 0.0)
+        P_new[-1] = 0.0
 
-        p_r += dt * (nu_now[0] - nu_del)
-        nu_hist = np.concatenate([nu_hist[1:], nu_now])
-        nu_out[t] = nu_now[0]
+        # поток через порог (численный, на последней грани)
+        af_last = 0.5 * (a[-1] + a[-2])
+        if af_last >= 0.0:
+            J_out = af_last * P_new[-2] + D * (P_new[-2] - P_new[-1]) / dV
+        else:
+            J_out = D * (P_new[-2] - P_new[-1]) / dV
+        nu_now = max(J_out, 0.0)
+
+        # рефрактерная масса и буфер задержки
+        p_r = max(p_r + dt * (nu_now - nu_del), 0.0)
+        nu_hist = np.concatenate([nu_hist[1:], np.array([nu_now])])
+        P = P_new
+        nu_out[t] = nu_now
     return 1000.0 * nu_out, (P, p_r, nu_hist)

@@ -52,7 +52,7 @@ def make_conj_params(g_AMPA=0.5, g_NMDA=0.2, I_inj=0.9, sigma_I=0.30,
         g_AMPA=g_AMPA, g_NMDA=g_NMDA, g_GABA=0.0,
         tau_AMPA=2.0, tau_NMDA=tau_NMDA,
         Mg=1.0, gamma_Mg=0.062,
-        sigma_I=sigma_I, I_inj=I_inj, dV=0.05,
+        sigma_I=sigma_I, I_inj=I_inj, dV=0.02,
     )
 
 
