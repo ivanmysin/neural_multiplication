@@ -4,14 +4,26 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+.pytest_cache/
 
-# TensorFlow / experiments
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc
+paper/*.synctex.gz
+
+# Large simulation data (regenerable)
+data/*.npz
+
+# Experiment outputs
+results/
 logs/
 checkpoints/
 *.h5
 *.hdf5
 runs/
-results/
 
 # Editors / OS
 .idea/
@@ -20,6 +32,3 @@ results/
 
 # Notebooks
 .ipynb_checkpoints/
-
-# Large simulation data (regenerable)
-data/*.npz

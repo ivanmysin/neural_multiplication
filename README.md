@@ -1,99 +1,122 @@
-# neural_multiplication
+# NMDA-gated multiplication in medial entorhinal conjunctive cells
 
-Модель конъюнктивных клеток глубоких слоёв МЭК как **умножение входных паттернов**
-на среднеполевой модели Ижикевича, оптимизируемая пакетом
-[neuraltide](https://github.com/ivanmysin/neuraltide).
+Code and manuscript for the preprint
 
-Конъюнктивные клетки (например, поворот-головы × расстояние-до-стены) совмещают
-несколько типов активности. Математически это произведение исходных паттернов.
-Синапсы складывают токи, поэтому произведение требует **неаддитивного
-взаимодействия** — здесь оно реализовано через **NMDA-гейтинг** + рекуррентность +
-тормозную PV-петлю с гамма-сбросом.
+> **NMDA receptor gating implements multiplicative integration in medial
+> entorhinal conjunctive cells**
 
-## Механизм
+The repository contains the Fokker--Planck model, the conjunctive-cell
+simulations, the trajectory-based validation, and the LaTeX manuscript
+(`paper/main.pdf`).
 
-Если оба входа приходят в одну популяцию аддитивно (одна гамма-огибающая, один
-реверс), ответ — функция взвешенной суммы `F(g_A·A + g_B·B)`, которая **не может**
-равняться `A·B`. Поэтому:
+## The idea in one paragraph
 
-- `B→E` (AMPA) задаёт мембранный потенциал `v` (деполяризация).
-- `A→E` (NMDA) даёт ток `I ∝ A·mg_block(v)·(E−v)`; Mg-блок снимается
-  деполяризацией от B → `I ∝ A·B` в рабочем диапазоне.
-- `E→E` — рекуррентное усиление; `E→PV`, `PV→E` — тормозная петля (гамма-сброс).
-- Рабочий режим: E у порога, B в одиночку — подпорогово (снимает Mg-блок),
-  A «проходит» только при наличии B. Ответ E ≈ `A·B`, и ≈0 при A=0 или B=0.
+Conjunctive cells in the medial entorhinal cortex (MEC) respond to combinations
+of spatial variables, and their firing is well described by the product of the
+corresponding tuning curves. Because chemical synapses sum currents, a product
+requires a nonlinear interaction. We show that the voltage-dependent Mg$^{2+}$
+block of the NMDA receptor provides it: an input arriving through AMPA
+depolarizes the cell and relieves the block, so an input arriving through NMDA is
+amplified in proportion to the first input. The firing rate then becomes
+proportional to the product of the two inputs. The model is a Fokker--Planck
+description of a population of leaky integrate-and-fire neurons in physiological
+units, which averages the voltage-dependent conductance exactly over the
+membrane-potential distribution.
 
-Популяции — `IzhikevichMeanField` (размерный режим, параметры hippocampome:
-`MEC LV Pyramidal` для E, `MEC LII Basket` для PV). Входы модулированы гамма-ритмом
-30 Гц; readout — усреднение частоты E по гамма-циклу.
+## Key results
 
-## Обобщение принципа
+| Result | Value |
+|---|---|
+| Static response matrix vs product | $R^2 = 0.93$ |
+| Trajectory maps (HD×CB, CB×CD, HD×grid) | $R^2 \approx 0.89$ |
+| Triple conjunction (cascade) | $R^2 = 0.80$ |
+| Multiplication requires asymmetric AMPA:NMDA composition | symmetric inputs are additive |
+| Robust across physiological running speeds (0.1–0.5 m/s) | $R^2$ unchanged |
 
-Схема — **обобщаемый множитель**: принимает любые два входных паттерна
-(`[1, T, n_units]`) и целевое произведение. Tuning-кривые `f_A`, `f_B` и пары
-стимулов задаются параметрически (`multiplier/task.py`), поэтому можно реализовать
-любую конъюнктивную клетку (HD×расстояние, HD×bearing, скорость×решётка и т.д.),
-меняя только входные паттерны, без изменения архитектуры.
+## Repository layout
 
-## Структура
+```
+paper/                  LaTeX manuscript, bibliography, vector figures, main.pdf
+  main.tex              preamble, title, abstract, section includes
+  intro.tex results.tex discussion.tex methods.tex
+  refs.bib              merged, verified bibliography (65 references)
+  figs/                 vector figures (PDF) and PNG previews
+  make_figs.py          regenerates all figures
+  build.sh              pdflatex + bibtex build
 
-- `multiplier/config.py` — конфигурация (параметры нейронов/синапсов, границы).
-- `multiplier/network.py` — сборка сети (`build_multiplier_network`).
-- `multiplier/task.py` — генератор стимула и целевой огибающей-произведения.
-- `multiplier/objective.py` — целевая функция (readout по гамма-циклу + штраф стабильности).
-- `multiplier/optimize.py` — постановка `CalibrationProblem` и запуск оптимизации.
-- `scripts/run_multiplier.py` — запуск обучения + проверка обобщения (train/test).
-- `tests/` — TDD-тесты (прогон, точность градиента, генератор задачи, обучение).
-- `checks/` — проверки/бенчмарки neuraltide и множителя.
-- `report.md` — найденные проблемы neuraltide.
-- `docs/plans/…-design.md` — дизайн и грабли.
-- `context/` — статья (Long, Bush et al. 2024, Nat Commun) и PDF.
+fp/                     physiological Fokker--Planck model
+  physio.py             LIF neuron, AMPA/NMDA, Mg block, stationary + dynamic solvers
+  validate_physio.py    validation against the analytic LIF solution
+  dual.py               dual-receptor model (AMPA+NMDA in each input)
+  dual_search.py        parameter search for the multiplication regime
 
-## Запуск
+sim/                    simulations and input models
+  trajectory.py         ratinabox foraging trajectory
+  inputs.py             HD / CB / CD / grid tuning curves from published parameters
+  analytic.py           product-of-marginals reference model
+  fp_sim.py             conjunctive-cell simulation on the trajectory
+  fp_speed_sweep.py     robustness across running speeds
+  plot_*.py             figures
+  make_figures.py       figures for the markdown notes
 
-```bash
-source .venv/bin/python  # venv с neuraltide (установлен из локальных исходников)
-# обучение + проверка обобщения:
-PYTHONPATH=. .venv/bin/python scripts/run_multiplier.py \
-    --n-theta 5 --n-d 4 --hold-ms 70 --dt 0.1 --maxiter 40 \
-    --integrator euler --out results/run1
-# тесты:
-.venv/bin/python -m pytest tests/ -m "not slow"
+docs/                   supporting documentation
+  physiology-parameters.md   tuning parameters extracted from the literature
+  findings-dual-receptors.md dual-receptor study
+  numerical-notes.md         numerical pitfalls and solver settings
+
+scripts/reproduce_all.sh     end-to-end simulation pipeline
+tests/test_fp_physio.py      fast regression tests
 ```
 
-Градиенты — BPTT/дискретный аджоинт (точные). Аналитический аджоинт neuraltide
-сломан (см. `report.md`), не используется. Для скорости — `compiled=True`;
-euler-интегратор для прототипа, rk4 для финальной точности.
+## Installation
 
-## Статус
+Python 3.12 is recommended.
 
-- [x] Окружение, установка neuraltide, валидация (**330 тестов пакета**).
-- [x] Баги neuraltide → `report.md` (8 пунктов, все воспроизведены).
-- [x] Схема множителя, точные градиенты (taylor ~1/2).
-- [x] Физиологически корректный Mg-блок (Jahr–Stevens в безразмерных координатах).
-- [x] Диагностика: f-I mean-field Ижикевича немонотонна/сатурирует; NMDA-механизм
-      умножения корректен на уровне тока; WC даёт градуированную f-I.
-- [x] **Механистический вывод**: в однокомпартментной rate-модели произведение
-      невозможно — аддитивный AMPA-драйв (нужный для снятия Mg-блока) даёт базу,
-      а при его устранении блок не снимается.
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
 
-### Главные результаты
+The manuscript additionally requires a TeX distribution with `pdflatex` and
+`bibtex` (e.g. TeX Live).
 
-1. **NMDA-гейтинг как механизм умножения корректен** на уровне синаптического
-   тока: `I ∝ A·block(v(B))`, `block` физиологичен (закрыт 1.6% в покое).
-2. **Readout по частоте mean-field Ижикевича не работает**: f-I немонотонна
-   (0.2→15.5 Гц скачок, затем падение) из-за saturating-члена
-   `v²/(1+(v/v_max)²)` и `−(πr)²`. Это не дефект параметров.
-3. **Фундаментальное противоречие** (см. `docs/findings.md`): для `r=0` при A=0
-   или B=0 нужен мультипликативный драйв без аддитивного; но без деполяризации
-   от B Mg-блок не снимается. В однокомпартментной модели несовместимо; в
-   биологии разрешается компартментализацией (дендритные NMDA-спайки).
+## Reproduce the simulations
 
-### Что дальше (варианты, `docs/findings.md`)
-- Градуированная популяция (Wilson–Cowan/rate) + тоническая inhibition, чтобы
-  убрать базу.
-- Readout не частоты, а синаптической проводимости `g ∝ A·B`.
-- Двухкомпартментная модель (дендритный гейт) — вне возможностей mean-field.
+```bash
+bash scripts/reproduce_all.sh
+```
 
-Подробный разбор экспериментов (proto1–9, general1–3, сканы режимов) —
-`docs/findings.md`; проверки — `checks/`.
+This runs, in order: model validation, trajectory generation, input tuning
+curves, the analytic reference, the conjunctive-cell simulations, the
+physiological-speed sweep, and all figures. Outputs are written to `data/` and
+`figures/`.
+
+## Build the manuscript
+
+```bash
+cd paper
+bash build.sh          # -> paper/main.pdf
+```
+
+To regenerate the figures used by the manuscript:
+
+```bash
+PYTHONPATH=. .venv/bin/python paper/make_figs.py
+```
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest tests -q
+```
+
+## Data and code availability
+
+All code needed to reproduce the figures and tables is in this repository. The
+manuscript is in `paper/main.pdf`.
+
+## Citation
+
+If you use this code, please cite the preprint (details to be added upon
+submission).

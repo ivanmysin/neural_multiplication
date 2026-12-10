@@ -380,7 +380,7 @@ NMDA-рецепторов (например, APV) должно разрушат�
 ## 7. Воспроизводимость
 
 Весь анализ воспроизводится командами из корня репозитория (Python 3.12,
-`neuraltide`, float64):
+NumPy/SciPy, float64):
 
 ```bash
 bash scripts/reproduce_all.sh

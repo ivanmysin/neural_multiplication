@@ -264,7 +264,7 @@ def figS1_inputs():
 
 
 # --------------------------------------------------------------------------- #
-def figS2_validation():
+def fig5_validation():
     p = make_conj_params(sigma_I=0.4)
     V, dV, n = _grid(p)
     Ivals = np.array([1.0, 1.2, 1.3, 1.4, 1.6, 2.0])
@@ -305,7 +305,7 @@ def figS2_validation():
         ax.set_title("(b) physiological speeds"); ax.legend(frameon=False, fontsize=7)
         ax.set_ylim(0, 1.0)
     fig.tight_layout()
-    save(fig, "figS2_validation")
+    save(fig, "fig5_validation")
 
 
 if __name__ == "__main__":
@@ -314,4 +314,4 @@ if __name__ == "__main__":
     fig3_trajectory()
     fig4_dual()
     figS1_inputs()
-    figS2_validation()
+    fig5_validation()

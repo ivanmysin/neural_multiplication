@@ -1,30 +1,31 @@
 #!/usr/bin/env bash
-# Полный воспроизводимый прогон: валидация FP -> траектория -> входы ->
-# статейная аппроксимация -> FP-симуляция -> рисунки.
+# End-to-end reproducible simulation pipeline for the manuscript:
+# validation -> trajectory -> input tuning -> analytic reference ->
+# conjunctive-cell simulation -> physiological-speed sweep -> figures.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PY="${PYTHON:-.venv/bin/python}"
 export PYTHONPATH=.
 
-echo "[1/7] валидация физиологической FP-модели"
+echo "[1/7] validate the physiological Fokker-Planck model"
 "$PY" fp/validate_physio.py
 
-echo "[2/7] траектория ratinabox (600 с)"
+echo "[2/7] generate the ratinabox foraging trajectory (600 s)"
 "$PY" sim/trajectory.py
 
-echo "[3/7] статейная аппроксимация (product of marginals)"
+echo "[3/7] article-based product-of-marginals reference"
 "$PY" -m sim.run_analytic
 
-echo "[4/7] FP-симуляция конъюнктивных клеток"
+echo "[4/7] conjunctive-cell Fokker-Planck simulation on the trajectory"
 "$PY" sim/fp_sim.py
 
-echo "[5/7] скоростной анализ (5/10/20 м/с)"
+echo "[5/7] physiological-speed sweep (0.1/0.25/0.5 m/s)"
 "$PY" sim/fp_speed_sweep.py
 
-echo "[6/7] рисунки: траектория, tuning, статейные карты, FP, скорость"
+echo "[6/7] figures"
 "$PY" sim/plot_trajectory.py
 "$PY" sim/make_figures.py
 "$PY" sim/plot_fp.py
 "$PY" sim/plot_speed.py
 
-echo "[7/7] готово. См. data/fp_metrics.json, figures/fp_vs_analytic.png"
+echo "[7/7] done. Outputs: data/, figures/. Manuscript: paper/main.pdf"

@@ -1,5 +1,5 @@
-# Root conftest: ensures project root is on sys.path for `import multiplier`.
+"""Make the repository root importable when running pytest from anywhere."""
+import sys
+from pathlib import Path
 
-
-def pytest_configure(config):
-    config.addinivalue_line("markers", "slow: long-running optimization tests")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
