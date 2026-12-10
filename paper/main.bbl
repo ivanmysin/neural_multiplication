@@ -1,0 +1,497 @@
+\begin{thebibliography}{65}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andersen et~al.(1985)Andersen, Essick, and
+  Siegel]{andersen1985encoding}
+Richard~A. Andersen, Gregory~K. Essick, and Ralph~M. Siegel.
+\newblock Encoding of spatial location by posterior parietal neurons.
+\newblock \emph{Science}, 230\penalty0 (4724):\penalty0 456--458, 1985.
+\newblock \doi{10.1126/science.4048942}.
+
+\bibitem[Barak(2017)]{barak2017recurrent}
+Omri Barak.
+\newblock Recurrent neural networks as versatile tools of neuroscience
+  research.
+\newblock \emph{Current Opinion in Neurobiology}, 46:\penalty0 1--6, 2017.
+\newblock \doi{10.1016/j.conb.2017.06.003}.
+
+\bibitem[Bittner et~al.(2015)Bittner, Grienberger, Vaidya, Milstein, Macklin,
+  Suh, Tonegawa, and Magee]{bittner2015}
+K.C. Bittner, C.~Grienberger, S.P. Vaidya, A.D. Milstein, J.J. Macklin, J.~Suh,
+  S.~Tonegawa, and J.C. Magee.
+\newblock Conjunctive input processing drives feature selectivity in
+  hippocampal {CA1} neurons.
+\newblock \emph{Nature Neuroscience}, 18\penalty0 (8):\penalty0 1133--1142,
+  2015.
+\newblock \doi{10.1038/nn.4062}.
+
+\bibitem[Boccara et~al.(2010)Boccara, Sargolini, Thoresen, Solstad, Witter,
+  Moser, and Moser]{boccara2010}
+C.N. Boccara, F.~Sargolini, V.H. Thoresen, T.~Solstad, M.P. Witter, E.I. Moser,
+  and M.B. Moser.
+\newblock Grid cells in pre- and parasubiculum.
+\newblock \emph{Nature Neuroscience}, 13\penalty0 (8):\penalty0 987--994, 2010.
+\newblock \doi{10.1038/nn.2602}.
+
+\bibitem[Branco et~al.(2010)Branco, Clark, and
+  H{\"a}usser]{branco2010dendritic}
+Tiago Branco, Beverley~A. Clark, and Michael H{\"a}usser.
+\newblock Dendritic discrimination of temporal input sequences in cortical
+  neurons.
+\newblock \emph{Science}, 329\penalty0 (5999):\penalty0 1671--1675, 2010.
+\newblock \doi{10.1126/science.1189664}.
+
+\bibitem[Brunel(2000)]{brunel2000dynamics}
+Nicolas Brunel.
+\newblock Dynamics of sparsely connected networks of excitatory and inhibitory
+  spiking neurons.
+\newblock \emph{Journal of Computational Neuroscience}, 8\penalty0
+  (3):\penalty0 183--208, 2000.
+\newblock \doi{10.1023/A:1008925309027}.
+
+\bibitem[Burak and Fiete(2009)]{burak2009}
+Y.~Burak and I.R. Fiete.
+\newblock Accurate path integration in continuous attractor network models of
+  grid cells.
+\newblock \emph{PLoS Computational Biology}, 5\penalty0 (2):\penalty0 e1000291,
+  2009.
+\newblock \doi{10.1371/journal.pcbi.1000291}.
+
+\bibitem[Burgess(2008)]{burgess2008}
+N.~Burgess.
+\newblock Grid cells and theta as oscillatory interference: theory and
+  predictions.
+\newblock \emph{Hippocampus}, 18\penalty0 (12):\penalty0 1157--1174, 2008.
+\newblock \doi{10.1002/hipo.20518}.
+
+\bibitem[Burgess et~al.(2007)Burgess, Barry, and O'Keefe]{burgess2007}
+N.~Burgess, C.~Barry, and J.~O'Keefe.
+\newblock An oscillatory interference model of grid cell firing.
+\newblock \emph{Hippocampus}, 17\penalty0 (9):\penalty0 801--812, 2007.
+\newblock \doi{10.1002/hipo.20327}.
+
+\bibitem[Buzs{\'a}ki(2002)]{buzsaki2002}
+G.~Buzs{\'a}ki.
+\newblock Theta oscillations in the hippocampus.
+\newblock \emph{Neuron}, 33\penalty0 (3):\penalty0 325--340, 2002.
+\newblock \doi{10.1016/s0896-6273(02)00586-x}.
+
+\bibitem[Canto et~al.(2008)Canto, Wouterlood, and Witter]{canto2008}
+C.B. Canto, F.G. Wouterlood, and M.P. Witter.
+\newblock What does the anatomical organization of the entorhinal cortex tell
+  us?
+\newblock \emph{Neural Plasticity}, 2008:\penalty0 381243, 2008.
+\newblock \doi{10.1155/2008/381243}.
+
+\bibitem[Carandini and Heeger(2012)]{carandini2012}
+M.~Carandini and D.J. Heeger.
+\newblock Normalization as a canonical neural computation.
+\newblock \emph{Nature Reviews Neuroscience}, 13\penalty0 (1):\penalty0 51--62,
+  2012.
+\newblock \doi{10.1038/nrn3136}.
+
+\bibitem[Chance et~al.(2002)Chance, Abbott, and Reyes]{chance2002}
+Frances~S. Chance, Larry~F. Abbott, and Alex~D. Reyes.
+\newblock Gain modulation from background synaptic input.
+\newblock \emph{Neuron}, 35\penalty0 (4):\penalty0 773--782, 2002.
+\newblock \doi{10.1016/S0896-6273(02)00820-6}.
+
+\bibitem[Deneve et~al.(2001)Deneve, Latham, and Pouget]{deneve2001}
+S.~Deneve, P.E. Latham, and A.~Pouget.
+\newblock Efficient computation and cue integration with noisy population
+  codes.
+\newblock \emph{Nature Neuroscience}, 4\penalty0 (8):\penalty0 826--831, 2001.
+\newblock \doi{10.1038/90541}.
+
+\bibitem[Deshmukh et~al.(2010)Deshmukh, Yoganarasimha, Voicu, and
+  Knierim]{deshmukh2010}
+S.S. Deshmukh, D.~Yoganarasimha, H.~Voicu, and J.J. Knierim.
+\newblock Theta modulation in the medial and the lateral entorhinal cortices.
+\newblock \emph{Journal of Neurophysiology}, 104\penalty0 (2):\penalty0
+  994--1006, 2010.
+\newblock \doi{10.1152/jn.01141.2009}.
+
+\bibitem[Diehl et~al.(2017)Diehl, Hon, Leutgeb, and Leutgeb]{diehl2017grid}
+Geoffrey~W. Diehl, Olivia~J. Hon, Stefan Leutgeb, and Jill~K. Leutgeb.
+\newblock Grid and nongrid cells in medial entorhinal cortex represent spatial
+  location and environmental features with complementary coding schemes.
+\newblock \emph{Neuron}, 94\penalty0 (1):\penalty0 83--92.e6, 2017.
+\newblock \doi{10.1016/j.neuron.2017.03.004}.
+
+\bibitem[Doiron et~al.(2001)Doiron, Longtin, Berman, and
+  Maler]{doiron2001subtractive}
+Brent Doiron, Andr{\'e} Longtin, Neil Berman, and Leonard Maler.
+\newblock Subtractive and divisive inhibition: effect of voltage-dependent
+  inhibitory conductances and noise.
+\newblock \emph{Neural Computation}, 13\penalty0 (1):\penalty0 227--248, 2001.
+\newblock \doi{10.1162/089976601300014691}.
+
+\bibitem[Egorov et~al.(2002)Egorov, Hamam, Frans{\'e}n, Hasselmo, and
+  Alonso]{egorov2002graded}
+Alexei~V. Egorov, Bassam~N. Hamam, Erik Frans{\'e}n, Michael~E. Hasselmo, and
+  Angel~A. Alonso.
+\newblock Graded persistent activity in entorhinal cortex neurons.
+\newblock \emph{Nature}, 420\penalty0 (6912):\penalty0 173--178, 2002.
+\newblock \doi{10.1038/nature01171}.
+
+\bibitem[Frans{\'e}n et~al.(2006)Frans{\'e}n, Tahvildari, Egorov, Hasselmo, and
+  Alonso]{fransen2006mechanism}
+Erik Frans{\'e}n, Babak Tahvildari, Alexei~V. Egorov, Michael~E. Hasselmo, and
+  Angel~A. Alonso.
+\newblock Mechanism of graded persistent cellular activity of entorhinal cortex
+  layer v neurons.
+\newblock \emph{Neuron}, 49\penalty0 (5):\penalty0 735--746, 2006.
+\newblock \doi{10.1016/j.neuron.2006.01.036}.
+
+\bibitem[Fusi et~al.(2016)Fusi, Miller, and Rigotti]{fusi2016}
+Stefano Fusi, Earl~K. Miller, and Mattia Rigotti.
+\newblock Why neurons mix: high dimensionality for higher cognition.
+\newblock \emph{Current Opinion in Neurobiology}, 37:\penalty0 66--74, 2016.
+\newblock \doi{10.1016/j.conb.2016.01.010}.
+
+\bibitem[Fyhn et~al.(2004)Fyhn, Molden, Witter, Moser, and
+  Moser]{fyhn2004spatial}
+Marianne Fyhn, Sturla Molden, Menno~P. Witter, Edvard~I. Moser, and May-Britt
+  Moser.
+\newblock Spatial representation in the entorhinal cortex.
+\newblock \emph{Science}, 305\penalty0 (5688):\penalty0 1258--1264, 2004.
+\newblock \doi{10.1126/science.1099901}.
+
+\bibitem[George et~al.(2024)George, Rastogi, de~Cothi, Clopath, Stachenfeld,
+  and Barry]{george2024ratinabox}
+Tom~M. George, Mehul Rastogi, William de~Cothi, Claudia Clopath, Kimberly
+  Stachenfeld, and Caswell Barry.
+\newblock Ratinabox, a toolkit for modelling locomotion and neuronal activity
+  in continuous environments.
+\newblock \emph{eLife}, 13:\penalty0 e85274, 2024.
+\newblock \doi{10.7554/eLife.85274}.
+
+\bibitem[Gerstner et~al.(2014)Gerstner, Kistler, Naud, and
+  Paninski]{gerstner2014neuronal}
+Wulfram Gerstner, Werner~M. Kistler, Richard Naud, and Liam Paninski.
+\newblock \emph{Neuronal Dynamics: From Single Neurons to Networks and Models
+  of Cognition}.
+\newblock Cambridge University Press, Cambridge, 2014.
+\newblock \doi{10.1017/CBO9781107447615}.
+
+\bibitem[Gidon et~al.(2020)Gidon, Zolnik, Fidzinski, Bolduan, Papoutsi,
+  Poirazi, Holtkamp, Vida, and Larkum]{gidon2020}
+A.~Gidon, T.A. Zolnik, P.~Fidzinski, F.~Bolduan, A.~Papoutsi, P.~Poirazi,
+  M.~Holtkamp, I.~Vida, and M.E. Larkum.
+\newblock Dendritic action potentials and computation in human layer 2/3
+  cortical neurons.
+\newblock \emph{Science}, 367\penalty0 (6473):\penalty0 83--87, 2020.
+\newblock \doi{10.1126/science.aax6239}.
+
+\bibitem[Hafting et~al.(2005)Hafting, Fyhn, Molden, Moser, and
+  Moser]{hafting2005microstructure}
+Torkel Hafting, Marianne Fyhn, Sturla Molden, May-Britt Moser, and Edvard~I.
+  Moser.
+\newblock Microstructure of a spatial map in the entorhinal cortex.
+\newblock \emph{Nature}, 436\penalty0 (7052):\penalty0 801--806, 2005.
+\newblock \doi{10.1038/nature03721}.
+
+\bibitem[Hardcastle et~al.(2017)Hardcastle, Maheswaranathan, Ganguli, and
+  Giocomo]{hardcastle2017multiplexed}
+Kiah Hardcastle, Niru Maheswaranathan, Surya Ganguli, and Lisa~M. Giocomo.
+\newblock A multiplexed, heterogeneous, and adaptive code for navigation in
+  medial entorhinal cortex.
+\newblock \emph{Neuron}, 94\penalty0 (2):\penalty0 375--387.e7, 2017.
+\newblock \doi{10.1016/j.neuron.2017.03.025}.
+
+\bibitem[Hasselmo(2008)]{hasselmo2008}
+M.E. Hasselmo.
+\newblock Grid cell mechanisms and function: contributions of entorhinal
+  persistent spiking and phase resetting.
+\newblock \emph{Hippocampus}, 18\penalty0 (12):\penalty0 1213--1229, 2008.
+\newblock \doi{10.1002/hipo.20512}.
+
+\bibitem[Holt and Koch(1997)]{holt1997}
+G.R. Holt and C.~Koch.
+\newblock Shunting inhibition does not have a divisive effect on firing rates.
+\newblock \emph{Neural Computation}, 9\penalty0 (5):\penalty0 1001--1013, 1997.
+\newblock \doi{10.1162/neco.1997.9.5.1001}.
+
+\bibitem[Jahr and Stevens(1990)]{jahr1990voltage}
+Craig~E. Jahr and Charles~F. Stevens.
+\newblock Voltage dependence of {NMDA}-activated macroscopic conductances
+  predicted by single-channel kinetics.
+\newblock \emph{Journal of Neuroscience}, 10\penalty0 (9):\penalty0 3178--3182,
+  1990.
+\newblock \doi{10.1523/JNEUROSCI.10-09-03178.1990}.
+
+\bibitem[LaChance et~al.(2019)LaChance, Todd, and Taube]{lachance2019sense}
+Patrick~A. LaChance, Trevor~P. Todd, and Jeffrey~S. Taube.
+\newblock A sense of space in postrhinal cortex.
+\newblock \emph{Science}, 365\penalty0 (6449):\penalty0 eaax4192, 2019.
+\newblock \doi{10.1126/science.aax4192}.
+
+\bibitem[Larkum et~al.(2009)Larkum, Nevian, Sandler, Polsky, and
+  Schiller]{larkum2009}
+Matthew~E. Larkum, Thomas Nevian, Maya Sandler, Alon Polsky, and Jackie
+  Schiller.
+\newblock Synaptic integration in tuft dendrites of layer 5 pyramidal neurons:
+  a new unifying principle.
+\newblock \emph{Science}, 325\penalty0 (5941):\penalty0 756--760, 2009.
+\newblock \doi{10.1126/science.1171958}.
+
+\bibitem[London and H{\"a}usser(2005)]{london2005}
+Michael London and Michael H{\"a}usser.
+\newblock Dendritic computation.
+\newblock \emph{Annual Review of Neuroscience}, 28:\penalty0 503--532, 2005.
+\newblock \doi{10.1146/annurev.neuro.28.061604.135703}.
+
+\bibitem[Long et~al.(2025)Long, Bush, Deng, Burgess, and
+  Zhang]{long2024allocentric}
+Xiaoyang Long, Daniel Bush, Bin Deng, Neil Burgess, and Sheng-Jia Zhang.
+\newblock Allocentric and egocentric spatial representations coexist in rodent
+  medial entorhinal cortex.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 356, 2025.
+\newblock \doi{10.1038/s41467-024-54699-9}.
+
+\bibitem[Mayer et~al.(1984)Mayer, Westbrook, and Guthrie]{mayer1984}
+Mark~L. Mayer, Gary~L. Westbrook, and Peter~B. Guthrie.
+\newblock Voltage-dependent block by {Mg}$^{2+}$ of {NMDA} responses in spinal
+  cord neurones.
+\newblock \emph{Nature}, 309\penalty0 (5965):\penalty0 261--263, 1984.
+\newblock \doi{10.1038/309261a0}.
+
+\bibitem[Mehaffey et~al.(2005)Mehaffey, Doiron, Maler, and
+  Turner]{mehaffey2005}
+W.~Hamish Mehaffey, Brent Doiron, Leonard Maler, and Ray~W. Turner.
+\newblock Deterministic multiplicative gain control with active dendrites.
+\newblock \emph{Journal of Neuroscience}, 25\penalty0 (43):\penalty0
+  9968--9977, 2005.
+\newblock \doi{10.1523/JNEUROSCI.2682-05.2005}.
+
+\bibitem[Monyer et~al.(1994)Monyer, Burnashev, Laurie, Sakmann, and
+  Seeburg]{monyer1994}
+H.~Monyer, N.~Burnashev, D.J. Laurie, B.~Sakmann, and P.H. Seeburg.
+\newblock Developmental and regional expression in the rat brain and functional
+  properties of four {NMDA} receptors.
+\newblock \emph{Neuron}, 12\penalty0 (3):\penalty0 529--540, 1994.
+\newblock \doi{10.1016/0896-6273(94)90210-0}.
+
+\bibitem[Nowak et~al.(1984)Nowak, Bregestovski, Ascher, Herbet, and
+  Prochiantz]{nowak1984}
+L.~Nowak, P.~Bregestovski, P.~Ascher, A.~Herbet, and A.~Prochiantz.
+\newblock Magnesium gates glutamate-activated channels in mouse central
+  neurones.
+\newblock \emph{Nature}, 307\penalty0 (5950):\penalty0 462--465, 1984.
+\newblock \doi{10.1038/307462a0}.
+
+\bibitem[Palmer et~al.(2014)Palmer, Shai, Reeve, Anderson, Paulsen, and
+  Larkum]{palmer2014}
+L.M. Palmer, A.S. Shai, J.E. Reeve, H.L. Anderson, O.~Paulsen, and M.E. Larkum.
+\newblock {NMDA} spikes enhance action potential generation during sensory
+  input.
+\newblock \emph{Nature Neuroscience}, 17\penalty0 (3):\penalty0 383--390, 2014.
+\newblock \doi{10.1038/nn.3646}.
+
+\bibitem[Paoletti et~al.(2013)Paoletti, Bellone, and Zhou]{paoletti2013}
+P.~Paoletti, C.~Bellone, and Q.~Zhou.
+\newblock {NMDA} receptor subunit diversity: impact on receptor properties,
+  synaptic plasticity and disease.
+\newblock \emph{Nature Reviews Neuroscience}, 14\penalty0 (6):\penalty0
+  383--400, 2013.
+\newblock \doi{10.1038/nrn3504}.
+
+\bibitem[Poirazi and Mel(2001)]{poirazi2001}
+P.~Poirazi and B.W. Mel.
+\newblock Impact of active dendrites and structural plasticity on the memory
+  capacity of neural tissue.
+\newblock \emph{Neuron}, 29\penalty0 (3):\penalty0 779--796, 2001.
+\newblock \doi{10.1016/s0896-6273(01)00252-5}.
+
+\bibitem[Poirazi et~al.(2003)Poirazi, Brannon, and Mel]{poirazi2003pyramidal}
+Panayiota Poirazi, Terrence Brannon, and Bartlett~W. Mel.
+\newblock Pyramidal neuron as two-layer neural network.
+\newblock \emph{Neuron}, 37\penalty0 (6):\penalty0 989--999, 2003.
+\newblock \doi{10.1016/S0896-6273(03)00149-1}.
+
+\bibitem[Polsky et~al.(2004)Polsky, Mel, and Schiller]{polsky2004}
+Alon Polsky, Bartlett~W. Mel, and Jackie Schiller.
+\newblock Computational subunits in thin dendrites of pyramidal cells.
+\newblock \emph{Nature Neuroscience}, 7\penalty0 (6):\penalty0 621--627, 2004.
+\newblock \doi{10.1038/nn1253}.
+
+\bibitem[Pouget and Sejnowski(1997)]{pouget1997}
+A.~Pouget and T.J. Sejnowski.
+\newblock Spatial transformations in the parietal cortex using basis functions.
+\newblock \emph{Journal of Cognitive Neuroscience}, 9\penalty0 (2):\penalty0
+  222--237, 1997.
+\newblock \doi{10.1162/jocn.1997.9.2.222}.
+
+\bibitem[Prescott and De~Koninck(2003)]{prescott2003}
+Steven~A. Prescott and Yves De~Koninck.
+\newblock Gain control of firing rate by shunting inhibition: roles of synaptic
+  noise and dendritic saturation.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 100\penalty0
+  (4):\penalty0 2076--2081, 2003.
+\newblock \doi{10.1073/pnas.0337591100}.
+
+\bibitem[Prinz et~al.(2004)Prinz, Abbott, and Marder]{prinz2004}
+A.A. Prinz, L.F. Abbott, and E.~Marder.
+\newblock The dynamic clamp comes of age.
+\newblock \emph{Trends in Neurosciences}, 27\penalty0 (4):\penalty0 218--224,
+  2004.
+\newblock \doi{10.1016/j.tins.2004.02.004}.
+
+\bibitem[Quilichini et~al.(2010)Quilichini, Sirota, and
+  Buzs{\'a}ki]{quilichini2010}
+P.~Quilichini, A.~Sirota, and G.~Buzs{\'a}ki.
+\newblock Intrinsic circuit organization and theta-gamma oscillation dynamics
+  in the entorhinal cortex of the rat.
+\newblock \emph{Journal of Neuroscience}, 30\penalty0 (33):\penalty0
+  11128--11142, 2010.
+\newblock \doi{10.1523/JNEUROSCI.1327-10.2010}.
+
+\bibitem[Renart et~al.(2010)Renart, de~la Rocha, Bartho, Hollender, Parga,
+  Reyes, and Harris]{renart2010}
+A.~Renart, J.~de~la Rocha, P.~Bartho, L.~Hollender, N.~Parga, A.~Reyes, and
+  K.D. Harris.
+\newblock The asynchronous state in cortical circuits.
+\newblock \emph{Science}, 327\penalty0 (5965):\penalty0 587--590, 2010.
+\newblock \doi{10.1126/science.1179850}.
+
+\bibitem[Rigotti et~al.(2013)Rigotti, Barak, Warden, Wang, Daw, Miller, and
+  Fusi]{rigotti2013}
+Mattia Rigotti, Omri Barak, Melissa~R. Warden, Xiao-Jing Wang, Nathaniel~D.
+  Daw, Earl~K. Miller, and Stefano Fusi.
+\newblock The importance of mixed selectivity in complex cognitive tasks.
+\newblock \emph{Nature}, 497\penalty0 (7451):\penalty0 585--590, 2013.
+\newblock \doi{10.1038/nature12160}.
+
+\bibitem[Salinas and Abbott(1996)]{salinas1996model}
+Emilio Salinas and L.~F. Abbott.
+\newblock A model of multiplicative neural responses in parietal cortex.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 93\penalty0
+  (21):\penalty0 11956--11961, 1996.
+\newblock \doi{10.1073/pnas.93.21.11956}.
+
+\bibitem[Salinas and Sejnowski(2001)]{salinas2001}
+Emilio Salinas and Terrence~J. Sejnowski.
+\newblock Gain modulation in the central nervous system: where behavior,
+  neurophysiology, and computation meet.
+\newblock \emph{The Neuroscientist}, 7\penalty0 (5):\penalty0 430--440, 2001.
+\newblock \doi{10.1177/107385840100700512}.
+
+\bibitem[Salinas and Thier(2000)]{salinas2000gain}
+Emilio Salinas and Peter Thier.
+\newblock Gain modulation: a major computational principle of the central
+  nervous system.
+\newblock \emph{Neuron}, 27\penalty0 (1):\penalty0 15--21, 2000.
+\newblock \doi{10.1016/S0896-6273(00)00004-0}.
+
+\bibitem[Sargolini et~al.(2006)Sargolini, Fyhn, Hafting, McNaughton, Witter,
+  Moser, and Moser]{sargolini2006conjunctive}
+Francesca Sargolini, Marianne Fyhn, Torkel Hafting, Bruce~L. McNaughton,
+  Menno~P. Witter, May-Britt Moser, and Edvard~I. Moser.
+\newblock Conjunctive representation of position, direction, and velocity in
+  entorhinal cortex.
+\newblock \emph{Science}, 312\penalty0 (5774):\penalty0 758--762, 2006.
+\newblock \doi{10.1126/science.1125572}.
+
+\bibitem[Schiller et~al.(2000)Schiller, Major, Koester, and
+  Schiller]{schiller2000}
+J.~Schiller, G.~Major, H.J. Koester, and Y.~Schiller.
+\newblock {NMDA} spikes in basal dendrites of cortical pyramidal neurons.
+\newblock \emph{Nature}, 404\penalty0 (6775):\penalty0 285--289, 2000.
+\newblock \doi{10.1038/35005094}.
+
+\bibitem[Schmidt-Hieber et~al.(2017)Schmidt-Hieber, Toleikyte, Aitchison, Roth,
+  Clark, Branco, and H{\"a}usser]{schmidtHieber2017}
+Christoph Schmidt-Hieber, Gabija Toleikyte, Laurence Aitchison, Arnd Roth,
+  Beverley~A. Clark, Tiago Branco, and Michael H{\"a}usser.
+\newblock Active dendritic integration as a mechanism for robust and precise
+  grid cell firing.
+\newblock \emph{Nature Neuroscience}, 20\penalty0 (8):\penalty0 1114--1121,
+  2017.
+\newblock \doi{10.1038/nn.4582}.
+
+\bibitem[Silver(2010)]{silver2010}
+R.A. Silver.
+\newblock Neuronal arithmetic.
+\newblock \emph{Nature Reviews Neuroscience}, 11\penalty0 (7):\penalty0
+  474--489, 2010.
+\newblock \doi{10.1038/nrn2864}.
+
+\bibitem[Smith et~al.(2013)Smith, Smith, Branco, and
+  H{\"a}usser]{smith2013dendritic}
+Spencer~L. Smith, Ikuko~T. Smith, Tiago Branco, and Michael H{\"a}usser.
+\newblock Dendritic spikes enhance stimulus selectivity in cortical neurons in
+  vivo.
+\newblock \emph{Nature}, 503\penalty0 (7474):\penalty0 115--120, 2013.
+\newblock \doi{10.1038/nature12600}.
+
+\bibitem[Solstad et~al.(2008)Solstad, Boccara, Kropff, Moser, and
+  Moser]{solstad2008border}
+Trygve Solstad, Charlotte~N. Boccara, Emilio Kropff, May-Britt Moser, and
+  Edvard~I. Moser.
+\newblock Representation of geometric borders in the entorhinal cortex.
+\newblock \emph{Science}, 322\penalty0 (5909):\penalty0 1865--1868, 2008.
+\newblock \doi{10.1126/science.1166466}.
+
+\bibitem[Stuart and Spruston(2015)]{stuart2015dendritic}
+Greg~J. Stuart and Nelson Spruston.
+\newblock Dendritic integration: 60 years of progress.
+\newblock \emph{Nature Neuroscience}, 18\penalty0 (12):\penalty0 1713--1721,
+  2015.
+\newblock \doi{10.1038/nn.4157}.
+
+\bibitem[Takahashi et~al.(2016)Takahashi, Oertner, Hegemann, and
+  Larkum]{takahashi2016active}
+Naoya Takahashi, Thomas~G. Oertner, Peter Hegemann, and Matthew~E. Larkum.
+\newblock Active cortical dendrites modulate perception.
+\newblock \emph{Science}, 354\penalty0 (6319):\penalty0 1587--1590, 2016.
+\newblock \doi{10.1126/science.aah6066}.
+
+\bibitem[Taube(2007)]{taube2007head}
+Jeffrey~S. Taube.
+\newblock The head direction signal: origins and sensory-motor integration.
+\newblock \emph{Annual Review of Neuroscience}, 30:\penalty0 181--207, 2007.
+\newblock \doi{10.1146/annurev.neuro.29.051605.112854}.
+
+\bibitem[Tsodyks and Markram(1997)]{tsodyks1997neural}
+Misha~V. Tsodyks and Henry Markram.
+\newblock The neural code between neocortical pyramidal neurons depends on
+  neurotransmitter release probability.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 94\penalty0
+  (2):\penalty0 719--723, 1997.
+\newblock \doi{10.1073/pnas.94.2.719}.
+
+\bibitem[van Vreeswijk and Sompolinsky(1996)]{vanVreeswijk1996}
+C.~van Vreeswijk and H.~Sompolinsky.
+\newblock Chaos in neuronal networks with balanced excitatory and inhibitory
+  activity.
+\newblock \emph{Science}, 274\penalty0 (5293):\penalty0 1724--1726, 1996.
+\newblock \doi{10.1126/science.274.5293.1724}.
+
+\bibitem[Vargas-Caballero and Robinson(2004)]{vargas2004fast}
+Mariana Vargas-Caballero and Hugh P.~C. Robinson.
+\newblock Fast and slow voltage-dependent dynamics of magnesium block in the
+  {NMDA} receptor: the asymmetric trapping block model.
+\newblock \emph{Journal of Neuroscience}, 24\penalty0 (27):\penalty0
+  6171--6180, 2004.
+\newblock \doi{10.1523/JNEUROSCI.1380-04.2004}.
+
+\bibitem[Wang et~al.(2018)Wang, Chen, Lee, Deshmukh, Yoganarasimha, Savelli,
+  and Knierim]{wang2018egocentric}
+Cheng Wang, Xiaojing Chen, Heekyung Lee, Sachin~S. Deshmukh, D.~Yoganarasimha,
+  Francesco Savelli, and James~J. Knierim.
+\newblock Egocentric coding of external items in the lateral entorhinal cortex.
+\newblock \emph{Science}, 362\penalty0 (6417):\penalty0 945--949, 2018.
+\newblock \doi{10.1126/science.aau4940}.
+
+\bibitem[Zipser and Andersen(1988)]{zipser1988}
+D.~Zipser and R.A. Andersen.
+\newblock A back-propagation programmed network that simulates response
+  properties of a subset of posterior parietal neurons.
+\newblock \emph{Nature}, 331\penalty0 (6158):\penalty0 679--684, 1988.
+\newblock \doi{10.1038/331679a0}.
+
+\end{thebibliography}

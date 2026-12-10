@@ -2,6 +2,10 @@
 
 *Препринт / технический отчёт проекта `neural_multiplication`. Дата: 2026-12-06.*
 
+> **Note.** This is the working technical report (Russian). The final,
+> English-language manuscript prepared for bioRxiv is in `paper/main.pdf`.
+
+
 ---
 
 ## Аннотация

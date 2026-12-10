@@ -1,0 +1,193 @@
+\subsection*{Neuron model and synaptic currents}
+
+We consider a population of identical leaky integrate-and-fire (LIF) neurons~\citep{gerstner2014neuronal}
+with membrane potential $V$. The membrane dynamics are
+\begin{equation}
+C_m \frac{dV}{dt} = -g_L\,(V-E_L) + I_{\mathrm{AMPA}} + I_{\mathrm{NMDA}}
++ I_{\mathrm{inj}} + \xi(t),
+\label{eq:membrane}
+\end{equation}
+where $\xi(t)$ is Gaussian white noise with intensity $\sigma_I$. The synaptic
+currents are conductance-based,
+\begin{align}
+I_{\mathrm{AMPA}} &= g_{\mathrm{AMPA}}\, s_B(t)\,(E_{\mathrm{AMPA}}-V),
+\label{eq:ampa}\\
+I_{\mathrm{NMDA}} &= g_{\mathrm{NMDA}}\, s_A(t)\, B(V)\,(E_{\mathrm{NMDA}}-V),
+\label{eq:nmda}
+\end{align}
+with the magnesium block of the NMDA receptor~\citep{jahr1990voltage}
+\begin{equation}
+B(V) = \frac{1}{1 + \dfrac{[\mathrm{Mg}]}{3.57}\,e^{-\gamma V}},
+\qquad \gamma = 0.062\ \mathrm{mV^{-1}}.
+\label{eq:mgblock}
+\end{equation}
+Here $s_A$ and $s_B\in[0,1)$ are the fractions of open channels of the two input
+pathways, and $g_{\mathrm{AMPA}}$, $g_{\mathrm{NMDA}}$ are effective pathway
+conductances (conductance per unit presynaptic drive), which subsume the number
+of synapses of each pathway. Equation~\eqref{eq:mgblock} is written in absolute
+millivolts, so no frame conversion is required.
+
+\subsection*{Synaptic kinetics}
+
+For a constant presynaptic rate $r_X$, the open fraction relaxes to
+\begin{equation}
+\frac{ds_X}{dt} = -\frac{s_X}{\tau_X} + r_X\,(1-s_X)
+\quad\Longrightarrow\quad
+s_X = \frac{\tau_X r_X}{1+\tau_X r_X},
+\label{eq:kinetics}
+\end{equation}
+with $\tau_{\mathrm{AMPA}}=2$~ms and $\tau_{\mathrm{NMDA}}=50$~ms~\citep{tsodyks1997neural}. AMPA therefore
+follows the input rate almost linearly up to hundreds of hertz, whereas NMDA
+summates inputs already at $\sim$20~Hz.
+
+\subsection*{Fokker--Planck equation}
+
+Because the drift depends nonlinearly on $V$ (through $B(V)$ and the driving
+forces), we solve the Fokker--Planck equation for the full membrane-potential
+distribution $P(V,t)$ rather than a mean-field approximation~\citep{brunel2000dynamics}:
+\begin{equation}
+\frac{\partial P}{\partial t}
+= D\,\frac{\partial^2 P}{\partial V^2}
+- \frac{\partial}{\partial V}\big[a(V)\,P\big],
+\qquad D = \frac{\sigma_I^2}{2C_m^2},
+\label{eq:fp}
+\end{equation}
+with drift
+\begin{equation}
+a(V) = \frac{1}{C_m}\Big[-g_L(V-E_L)
++ g_{\mathrm{AMPA}}s_B(E_{\mathrm{AMPA}}-V)
++ g_{\mathrm{NMDA}}s_A B(V)(E_{\mathrm{NMDA}}-V)
++ I_{\mathrm{inj}}\Big].
+\label{eq:drift}
+\end{equation}
+The boundary conditions are standard for the LIF model: an absorbing threshold
+$P(V_{\mathrm{th}},t)=0$, with the firing rate given by the flux through the
+threshold, $\nu(t)=aP-D\,\partial_V P|_{V_{\mathrm{th}}}$; reinjection of the
+delayed flux $\nu(t-\tau_{\mathrm{rp}})$ at $V_{\mathrm{reset}}$; a refractory
+mass $p_r(t)=\int_{t-\tau_{\mathrm{rp}}}^{t}\nu(u)\,du$; and the normalization
+$\int P\,dV + p_r = 1$. Because a neuron does not fall below its reset potential,
+the domain is $[V_{\mathrm{reset}},V_{\mathrm{th}}]$, with a reflecting boundary at
+$V_{\mathrm{reset}}$.
+
+This formulation evaluates the voltage-dependent conductance exactly over the
+distribution,
+\begin{equation}
+\langle B\rangle = \frac{\int P(V)B(V)\,dV}{\int P(V)\,dV},
+\qquad
+\langle I_{\mathrm{NMDA}}\rangle
+= g_{\mathrm{NMDA}} s_A \big\langle B(V)(E_{\mathrm{NMDA}}-V)\big\rangle,
+\end{equation}
+without assuming that the block can be evaluated at the mean potential.
+
+\subsection*{Stationary solution and numerical scheme}
+
+The stationary equation $0=DP''-(aP)'$ integrates once to $J=aP-DP'=\nu=\text{const}$.
+With $P(V_{\mathrm{th}})=0$,
+\begin{equation}
+P(V) = \frac{\nu}{D}\,e^{\psi(V)}\int_V^{V_\theta} e^{-\psi(w)}\,dw,
+\qquad \psi(V) = \frac{1}{D}\int_{V_{\mathrm{reset}}}^{V} a(u)\,du,
+\label{eq:stationary}
+\end{equation}
+and the normalization $\int P\,dV+\nu\tau_{\mathrm{rp}}=1$ gives $\nu=1/(K+\tau_{\mathrm{rp}})$
+with $K=\int P\,dV/\nu$. Because $\psi$ can reach several hundred, all quantities
+are evaluated in log space with trapezoidal quadrature; this is numerically stable
+for a non-monotone drift and avoids overflow of $e^{\psi}$.
+
+For time-dependent inputs we use a fully implicit upwind finite-volume scheme,
+\begin{equation}
+(I-\Delta t\,L)\,P^{n+1} = P^n + \Delta t\,\nu(t-\tau_{\mathrm{rp}})\,e_{\mathrm{reset}}/\Delta V,
+\end{equation}
+where $L$ is the upwind advection--diffusion operator. The matrix $I-\Delta t L$ is
+an M-matrix, so the scheme is unconditionally stable and conserves mass and
+positivity for any time step. We verified that the stationary solver agrees with
+the analytic solution for the pure LIF neuron to within 0.1\% over 0--64~Hz, and
+that the dynamic solver converges to the stationary one for time steps below
+1--2~ms.
+
+\subsection*{Input populations}
+
+Firing rates of the input populations were computed from analytic tuning curves
+with parameters taken from published recordings~\citep{sargolini2006conjunctive,hardcastle2017multiplexed,diehl2017grid,long2024allocentric}. Head-direction cells (60 cells)
+follow a von Mises curve, $r(\theta)=b+p\exp[\kappa(\cos(\theta-\theta_0)-1)]$,
+with $b=0.5\Hz$, $p=7.0\Hz$, and $\kappa=1.6$ (half-width 55$^\circ$). Centre-bearing
+cells (36 cells) use the same form over the egocentric angle between the
+head-direction and the direction to the arena centre, with $b=0.3\Hz$, $p=6.7\Hz$,
+and $\kappa=1.4$ (half-width 60$^\circ$). The centre-distance cell uses a rectified
+linear curve, $r(d)=\min(b+sd,p)$, with $b=1.0\Hz$, $s=10\Hz/\mathrm{m}$, and
+$p=18\Hz$. Grid cells (25 cells in three modules~\citep{hafting2005microstructure,fyhn2004spatial}) use a sum of three von Mises
+terms on a hexagonal lattice with spacings 0.35, 0.45, and 0.60~m, orientations
+0$^\circ$, 15$^\circ$, and 30$^\circ$, peak 15~Hz, and field radius 12~cm (Supplementary Figure~S1).
+
+\subsection*{Trajectory generation}
+
+Foraging trajectories were generated with \texttt{ratinabox}~\citep{george2024ratinabox} in a $1\times1$~m
+arena (600~s, integration step 10~ms, seed 0). The resulting path was 58.3~m long
+at a mean speed of 0.097~m/s, with 98\% coverage of the arena. Head direction was
+taken as the direction of motion. To test robustness across running speeds, the
+same path was re-sampled by arc length at 0.1, 0.25, and 0.5~m/s, which preserves
+the geometry and changes only the time scale.
+
+\subsection*{Conjunctive-cell model and pathway normalization}
+
+The conjunctive cell was modeled as a single LIF population with input A through
+NMDA and input B through AMPA (Eqs.~\ref{eq:membrane}--\ref{eq:mgblock}). The
+parameters were $g_{\mathrm{AMPA}}=0.5\mS$, $g_{\mathrm{NMDA}}=0.2\mS$,
+$I_{\mathrm{inj}}=0.9\pA$, and $\sigma_I=0.30\pA$. Because different input
+populations have different peak rates (7--15~Hz), each pathway was scaled to a
+common working peak of $R^*=8\Hz$. This is equivalent to a difference in synaptic
+density, not a change in tuning shape, and allows the same $(g_{\mathrm{AMPA}},
+g_{\mathrm{NMDA}})$ to describe any pair of inputs. Triple conjunctions were
+implemented as a cascade of two gates: the output of the first conjunctive cell
+served as the NMDA input of the second.
+
+\subsection*{Dual-receptor model}
+
+To ask whether both inputs may carry both receptor types, we generalized the
+model so that input $i\in\{A,B\}$ has AMPA and NMDA components:
+\begin{equation}
+G_i(V) = g^{A}_i\, s^{A}_i + g^{N}_i\, s^{N}_i\, B(V),
+\qquad
+I = \big[G_A(V)+G_B(V)\big](E-V),
+\end{equation}
+where $s^{A}_i$ and $s^{N}_i$ are the open fractions for the AMPA and NMDA
+components of input $i$. The total conductance of each input was fixed at
+$0.5\mS$ and split between the two receptor types.
+
+\subsection*{Metrics}
+
+Multiplicative structure was quantified on 2-D response maps binned by the
+normalized inputs. We report the coefficient of determination $R^2$ of a linear
+fit to the product $k f_A f_B$ and the Pearson correlation. To distinguish a
+product from a sum we used two tests: (i) the rank-1 fraction of the response
+matrix (a product is exactly rank-1, a sum is not), and (ii) the coefficient of
+variation of the response along antidiagonals $r_A+r_B=\text{const}$, which is
+zero for an additive system and positive for a multiplying one.
+
+\subsection*{Parameters}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Model parameters.}}
+\label{tab:params}
+\begin{tabular}{lll}
+\toprule
+Group & Parameter & Value\\
+\midrule
+Membrane & $C_m$ & $1\ \mu\mathrm{F/cm^2}$\\
+ & $g_L$ & $0.1\mS$ ($\tau_m=10$~ms)\\
+ & $E_L$, $V_{\mathrm{reset}}$ & $-60$~mV\\
+ & $V_{\mathrm{th}}$ & $-45$~mV\\
+ & $\tau_{\mathrm{rp}}$ & 2~ms\\
+Synapses & $E_{\mathrm{AMPA}}$, $E_{\mathrm{NMDA}}$ & 0~mV\\
+ & $\tau_{\mathrm{AMPA}}$, $\tau_{\mathrm{NMDA}}$ & 2, 50~ms\\
+ & $g_{\mathrm{AMPA}}$, $g_{\mathrm{NMDA}}$ & 0.5, 0.2~mS/cm$^2$\\
+Mg block & $[\mathrm{Mg}]$, $\gamma$ & 1~mM, 0.062~mV$^{-1}$\\
+Noise and drive & $\sigma_I$, $I_{\mathrm{inj}}$ & 0.30, 0.9~$\mu$A/cm$^2$\\
+Grid & $\Delta V$, domain & 0.02~mV, $[-60,-45]$~mV\\
+Inputs & HD / CB / CD / grid & 60 / 36 / 1 / 25 cells\\
+ & peaks (HD/CB/grid) & 7.5 / 7 / 15~Hz\\
+ & CD slope & 10~Hz/m\\
+ & pathway normalization $R^*$ & 8~Hz\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,243 @@
+\subsection*{A minimal mechanism for multiplication}
+
+Figure~\ref{fig:mechanism}a outlines the proposed circuit. Two input pathways
+converge on a single excitatory cell. Input B arrives through AMPA receptors and
+provides a depolarizing, approximately linear conductance. Input A arrives through
+NMDA receptors, whose conductance is gated by the extracellular magnesium block
+$B(V)$ and therefore grows with depolarization. Because input B sets the
+depolarization, it controls the effective gain of input A: the NMDA current is
+$I_A \propto s_A\,B(V)(E_{\mathrm{NMDA}}-V)$, so the factor multiplying the
+presynaptic drive $s_A$ rises with the drive $s_B$ of the other input.
+
+Panels b--d of Figure~\ref{fig:mechanism} quantify this gain over the
+physiological voltage range between the resting potential ($-60$~mV) and threshold
+($-45$~mV). The magnesium block rises from $B=0.08$ at rest to $B=0.18$ at
+threshold, the driving force $E_{\mathrm{NMDA}}-V$ falls from 60 to 45~mV, and
+their product---the effective gain of input A---increases almost linearly across
+the working window. This near-linearity is what makes the interaction
+multiplicative rather than sigmoidal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_mechanism.pdf}
+\caption{\textbf{A minimal mechanism for multiplication.}
+(a) Input B depolarizes the cell through AMPA receptors and relieves the
+magnesium block of the NMDA receptors that carry input A, so that the effective
+gain of A is set by B. (b) Fraction of unblocked NMDA channels, $B(V)$.
+(c) Driving force of the NMDA current. (d) Effective gain
+$B(V)(E_{\mathrm{NMDA}}-V)$ of input A. Shaded regions mark the physiological
+window between the resting potential ($-60$~mV) and threshold ($-45$~mV).}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection*{The cell multiplies its two inputs}
+
+We first characterized the steady-state response to constant input rates. A
+population of leaky integrate-and-fire neurons was driven by input A through NMDA
+and input B through AMPA, and the stationary firing rate was obtained from the
+Fokker--Planck equation (Methods). Scanning the two presynaptic rates produced a
+graded, monotone response surface (Figure~\ref{fig:matrix}a, Table~\ref{tab:matrix}).
+
+The response has three signatures of multiplication. First, the baseline is
+small: when either input is absent the rate is close to zero (mean over the zero
+row and column, $0.4\Hz$, versus a peak of $43\Hz$). Second, a single input is
+ineffective on its own: input B alone produces at most $0.3\Hz$, and input A
+alone is suppressed by the magnesium block at low rates. Third, joint stimulation
+is strongly supralinear: at $r_A=r_B=8\Hz$ the response is $43.2\Hz$, compared
+with $4.6+0.3=4.9\Hz$ for the sum of the two inputs presented separately.
+
+A proportional product model, $r=k\,r_A r_B$, accounts for the response surface
+with $R^2=0.934$ and correlation $0.969$ (Figure~\ref{fig:matrix}b,c). The
+residual is attributable to the exponential nonlinearity of the leaky
+integrate-and-fire f--I curve rather than to a failure of the mechanism. To
+confirm that the target structure is a product rather than a sum, we compared the
+two hypotheses directly: a product map is exactly rank-1 ($R^2=1.000$), whereas an
+additive map is not rank-1 ($R^2=0.941$) and requires a second component
+(Figure~\ref{fig:matrix}d).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Steady-state response surface $r(r_A,r_B)$ in Hz.}
+Input A is delivered through NMDA, input B through AMPA.}
+\label{tab:matrix}
+\begin{tabular}{c|rrrrrr}
+\toprule
+$r_A$ $\backslash$ $r_B$ & 0 & 1 & 2 & 4 & 6 & 8\\
+\midrule
+0 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.27\\
+1 & 0.00 & 0.00 & 0.00 & 0.00 & 0.12 & 3.77\\
+2 & 0.00 & 0.00 & 0.00 & 0.03 & 2.00 & 12.7\\
+4 & 0.00 & 0.01 & 0.14 & 4.36 & 16.8 & 27.9\\
+6 & 0.19 & 1.43 & 5.35 & 18.0 & 28.6 & 37.0\\
+8 & 4.63 & 10.7 & 17.1 & 27.7 & 36.0 & 43.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig2_matrix.pdf}
+\caption{\textbf{Multiplicative integration of two inputs.}
+(a) Response surface of the Fokker--Planck model. (b) Product model
+$k\,r_A r_B$. (c) Correspondence between the two ($R^2=0.934$, correlation
+$0.969$). (d) Rank-1 test: a product map is exactly rank-1, whereas an additive
+map requires a second component.}
+\label{fig:matrix}
+\end{figure}
+
+\subsection*{Averaging over the membrane-potential distribution is exact}
+
+Because the magnesium block is a nonlinear function of the membrane potential, it
+must be averaged over the distribution $P(V)$ rather than evaluated at the mean
+potential. The Fokker--Planck formulation does this exactly (Methods). We
+verified that the two procedures are close in the physiological regime but not
+identical: the ratio $\langle B(V)\rangle/B(\langle V\rangle)$ ranged from 1.000
+to 1.020 across the working range and grew with the width of $P(V)$. More
+importantly, the effective current decomposes as
+$\langle B(E-V)\rangle=\langle B\rangle\langle E-V\rangle+\mathrm{cov}(B,E-V)$,
+and the covariance term contributed at most $1.7\%$ of the product of the means.
+The interaction is therefore architectural---a product of averages---rather than a
+subtle statistical effect, which makes it robust to the details of the
+distribution.
+
+\subsection*{Multiplication on realistic trajectories}
+
+To test the mechanism on biologically plausible stimuli, we generated a
+600-s foraging trajectory in a $1\times1$~m arena with \texttt{ratinabox} and
+computed the firing rates of four input populations from published tuning
+parameters (Methods): head direction (60 cells), egocentric centre bearing
+(36 cells), centre distance (1 cell), and grid cells (25 cells in three modules).
+We then drove the conjunctive-cell model with these inputs and compared its
+response with the product of the normalized marginals, $k f_A f_B$.
+
+The model reproduced the multiplicative structure for all pairings
+(Table~\ref{tab:trajectory}, Figure~\ref{fig:trajectory}): head
+direction$\times$centre bearing ($R^2=0.897$), centre
+bearing$\times$centre distance ($R^2=0.894$), and head
+direction$\times$grid ($R^2=0.892$), each with correlation $\approx0.97$. A
+triple conjunction, implemented as a cascade of two gates, reached $R^2=0.803$.
+Baselines were close to zero and peaks were physiological ($\sim$40--43~Hz).
+
+Two controls support the interpretation. First, the inputs were nearly
+independent on the trajectory (mutual correlations $-0.002$, $0.10$, and
+$0.018$), so the agreement with a product is not an artifact of correlated
+stimuli. Second, the residual $\sim$11\% is explained by the finite nonlinearity
+of the f--I curve and by synaptic saturation at high rates, not by the
+multiplicative mechanism itself.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Conjunctive responses on a realistic trajectory.}
+$R^2$ and correlation are computed on 2-D response maps binned by the normalized
+inputs, relative to the product $k f_A f_B$.}
+\label{tab:trajectory}
+\begin{tabular}{lrrrr}
+\toprule
+Conjunction & Peak (Hz) & Baseline (Hz) & $R^2$ & corr\\
+\midrule
+HD $\times$ CB & 43.2 & 0.07 & 0.897 & 0.973\\
+CB $\times$ CD & 43.1 & 1.23 & 0.894 & 0.975\\
+HD $\times$ grid & 43.2 & 0.05 & 0.892 & 0.975\\
+HD $\times$ CB $\times$ CD (cascade) & 40.0 & 0.00 & 0.803 & 0.936\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3_trajectory.pdf}
+\caption{\textbf{Multiplication on realistic trajectories.}
+For each conjunction, the left panel shows the Fokker--Planck response map, the
+middle panel the product of the marginals, and the right panel the corresponding
+time series over the first 60~s (FP, solid; product, dashed).}
+\label{fig:trajectory}
+\end{figure}
+
+\subsection*{Both inputs may be mixed, but multiplication requires asymmetry}
+
+The minimal model assigns NMDA to input A and AMPA to input B. In reality both
+pathways are likely to carry both receptor types. We therefore generalized the
+model so that each input has an AMPA and an NMDA component and asked whether
+multiplication survives.
+
+The answer is yes, but only when the two inputs differ in receptor composition.
+If both inputs have the same AMPA:NMDA ratio, the total conductance depends only
+on the sum of the two drives, so the response is a function of $r_A+r_B$ and the
+product is impossible. To test this, we measured the variation of the response
+along antidiagonals $r_A+r_B=\text{const}$ (coefficient of variation, CV): an
+additive system is constant along such antidiagonals (CV$\approx0$), whereas a
+multiplying system is not.
+
+Figure~\ref{fig:dual} and Table~\ref{tab:dual} show the result. Along the
+diagonal of equal compositions the CV was $0.02$--$0.09$, i.e.\ the system was
+effectively additive. Off the diagonal the CV rose to as much as $0.55$,
+indicating strong interaction. The interaction was maximal when one input was
+predominantly AMPA (the linear gate) and the other predominantly NMDA (the
+voltage-dependent signal). The asymmetry requirement was not stringent: adding a
+small AMPA component to the signal (10\% of its conductance) left the interaction
+essentially intact (CV $0.50$), whereas adding NMDA to the gate degraded it more
+readily (CV $0.12$ at 10\%), consistent with the gate needing to remain linear.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Interaction between two mixed inputs.}
+Entries are the coefficient of variation of the response along
+$r_A+r_B=\text{const}$ for different NMDA fractions in inputs A and B
+($0$ = pure AMPA, $1$ = pure NMDA). The diagonal (equal composition) is additive;
+the off-diagonal (different composition) multiplies.}
+\label{tab:dual}
+\begin{tabular}{c|ccccc}
+\toprule
+ & \multicolumn{5}{c}{NMDA fraction, input B}\\
+NMDA fraction, input A & 0.00 & 0.25 & 0.50 & 0.75 & 1.00\\
+\midrule
+0.00 & 0.02 & 0.48 & 0.55 & 0.52 & 0.48\\
+0.25 & 0.48 & 0.09 & 0.27 & 0.35 & 0.35\\
+0.50 & 0.55 & 0.27 & 0.07 & 0.18 & 0.23\\
+0.75 & 0.52 & 0.35 & 0.18 & 0.06 & 0.12\\
+1.00 & 0.48 & 0.35 & 0.23 & 0.12 & 0.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig4_dual.pdf}
+\caption{\textbf{Multiplication requires asymmetric receptor composition.}
+(a) Interaction (CV along $r_A+r_B=\text{const}$) as a function of the NMDA
+fraction in each input; the diagonal is additive, the off-diagonal multiplies.
+(b) Response along a fixed input sum: a symmetric composition is nearly flat,
+whereas asymmetric compositions vary strongly. (c) The same contrast across
+several input sums (solid, asymmetric; dashed, symmetric).}
+\label{fig:dual}
+\end{figure}
+
+\subsection*{Regime of validity}
+
+The mechanism operates under two conditions. First, the inputs must remain
+subthreshold: if input B alone drives the cell above threshold, the response
+saturates on B and the conjunction degenerates into a sum. In the working regime
+this condition is well satisfied (input B alone $<0.3\Hz$ at a peak of
+$43\Hz$). Second, the stimulus must vary more slowly than the membrane time
+constant $\tau_m=10$~ms, so that the quasi-stationary distribution is
+appropriate. For a receptive field of $\sim$10~cm and running speeds of
+0.1--0.5~m/s, the stimulus time scale is 0.2--1~s, two orders of magnitude
+larger than $\tau_m$.
+
+We verified both conditions. The stationary Fokker--Planck solution agrees with
+the analytic solution for the leaky integrate-and-fire neuron to within 0.1\%
+over the full range 0--64~Hz (Figure~\ref{fig:validation}a). Across the
+physiological range of running speeds, the quality of multiplication was
+essentially unchanged: $R^2$ was 0.898, 0.894, and 0.880 for
+head-direction$\times$centre-bearing at 0.1, 0.25, and 0.5~m/s, respectively, with
+similar values for the other conjunctions (Figure~\ref{fig:validation}b).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figs/fig5_validation.pdf}
+\caption{\textbf{Validation and robustness.}
+(a) Steady-state f--I curve of the Fokker--Planck model (points) and the analytic
+solution for the leaky integrate-and-fire neuron (line). (b) Quality of
+multiplication across the physiological range of running speeds.}
+\label{fig:validation}
+\end{figure}
