@@ -30,11 +30,15 @@ Requires a TeX distribution (TeX Live) with `pdflatex` and `bibtex`.
 PYTHONPATH=. .venv/bin/python paper/make_figs.py
 ```
 
-## Before submission
+## Submission details
 
-Fill in the placeholders in `main.tex`:
-- author name and affiliation (`Ivan [Surname]`, `[Affiliation]`, `[email]`);
-- the repository URL in *Data and code availability*.
+- Author: Ivan Mysin, Institute of Theoretical and Experimental Biophysics,
+  Russian Academy of Sciences, Pushchino; Laboratory of Systemic Organization
+  of Neurons.
+- Correspondence: `imysin@mail.ru`.
+- Funding: Russian Science Foundation, grant No. 25-24-00080.
+- Repository URL: `https://github.com/ivanmysin/neural_multiplication`
+  (to be made public upon publication).
 
 ## Notes
 

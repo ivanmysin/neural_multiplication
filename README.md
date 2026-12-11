@@ -122,5 +122,12 @@ manuscript is in `paper/main.pdf`.
 
 ## Citation
 
-If you use this code, please cite the preprint (details to be added upon
-submission).
+If you use this code, please cite:
+
+Ivan Mysin. *NMDA receptor gating implements multiplicative gain modulation in
+medial entorhinal conjunctive cells.* Preprint, 2026.
+
+## Funding
+
+This work was supported by the Russian Science Foundation (grant
+No. 25-24-00080).
