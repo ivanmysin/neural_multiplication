@@ -37,8 +37,7 @@ PYTHONPATH=. .venv/bin/python paper/make_figs.py
   of Neurons.
 - Correspondence: `imysin@mail.ru`.
 - Funding: Russian Science Foundation, grant No. 25-24-00080.
-- Repository URL: `https://github.com/ivanmysin/neural_multiplication`
-  (to be made public upon publication).
+- Public repository: `https://github.com/ivanmysin/neural_multiplication`.
 
 ## Notes
 
