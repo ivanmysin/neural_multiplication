@@ -7,6 +7,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage[aboveskip=2pt,labelfont=bf,labelsep=period,singlelinecheck=off,font=small]{caption}
 \usepackage[numbers,sort&compress]{natbib}
@@ -14,9 +15,14 @@
 \usepackage[right]{lineno}
 \usepackage{microtype}
 \usepackage{xcolor}
+% Allow large figures to share a page with text instead of being deferred.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.7}
 \hypersetup{
   colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
-  pdftitle={NMDA receptor gating implements multiplicative integration in medial entorhinal conjunctive cells},
+  pdftitle={NMDA receptor gating implements multiplicative gain modulation in medial entorhinal conjunctive cells},
   pdfauthor={Ivan [Surname]},
   pdfkeywords={medial entorhinal cortex; conjunctive cells; grid cells; NMDA receptor; magnesium block; multiplication; Fokker-Planck}
 }
@@ -26,7 +32,7 @@
 \newcommand{\pA}{\,\mu\mathrm{A/cm^2}}
 \newcommand{\mS}{\,\mathrm{mS/cm^2}}
 
-\title{\bfseries NMDA receptor gating implements multiplicative integration in medial entorhinal conjunctive cells}
+\title{\bfseries NMDA receptor gating implements multiplicative gain modulation in medial entorhinal conjunctive cells}
 
 \author{
 Ivan~[Surname]$^{1,*}$\\[2pt]
@@ -62,7 +68,7 @@ Ivan~[Surname]$^{1,*}$\\[2pt]
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figs/figS1_inputs.pdf}
 \caption{\textbf{Input populations and trajectory.}
@@ -70,6 +76,19 @@ Ivan~[Surname]$^{1,*}$\\[2pt]
 (c) Centre-bearing population. (d) Centre-distance cell. (e) Grid population.
 (f) Summary of tuning parameters.}
 \label{fig:S1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/figS2_controls.pdf}
+\caption{\textbf{The Mg block is required for the interaction.}
+(a) Static response matrix with the normal voltage-dependent block $B(V)$.
+(b) Response matrix with the block fixed at its resting value ($B=0.13$).
+(c) $R^2$ of a one-parameter product (blue) and a three-parameter saturating
+sum (red) for the three conditions. With the block fixed or removed, the
+response is better described as a saturating sum; with $[\mathrm{Mg}]=0$ the
+product fit collapses.}
+\label{fig:S2}
 \end{figure}
 
 \section*{Data and code availability}

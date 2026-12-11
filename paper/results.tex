@@ -30,7 +30,7 @@ window between the resting potential ($-60$~mV) and threshold ($-45$~mV).}
 \label{fig:mechanism}
 \end{figure}
 
-\subsection*{The cell multiplies its two inputs}
+\subsection*{The cell approximates a product}
 
 We first characterized the steady-state response to constant input rates. A
 population of leaky integrate-and-fire neurons was driven by input A through NMDA
@@ -38,29 +38,41 @@ and input B through AMPA, and the stationary firing rate was obtained from the
 Fokker--Planck equation (Methods). Scanning the two presynaptic rates produced a
 graded, monotone response surface (Figure~\ref{fig:matrix}a, Table~\ref{tab:matrix}).
 
-The response has three signatures of multiplication. First, the baseline is
-small: when either input is absent the rate is close to zero (mean over the zero
-row and column, $0.4\Hz$, versus a peak of $43\Hz$). Second, a single input is
-ineffective on its own: input B alone produces at most $0.3\Hz$, and input A
-alone is suppressed by the magnesium block at low rates. Third, joint stimulation
-is strongly supralinear: at $r_A=r_B=8\Hz$ the response is $43.2\Hz$, compared
-with $4.6+0.3=4.9\Hz$ for the sum of the two inputs presented separately.
+The response has three features expected of a multiplicative interaction. First,
+the baseline is small: when either input is absent the rate is close to zero
+(mean over the zero row and column, $0.4\Hz$, versus a peak of $43\Hz$). Second,
+a single input is ineffective on its own: input B alone produces at most
+$0.3\Hz$, and input A alone is suppressed by the magnesium block at low rates.
+Third, joint stimulation is strongly supralinear relative to the sum of the
+separate responses: at $r_A=r_B=8\Hz$ the response is $43.2\Hz$, compared with
+$4.6+0.3=4.9\Hz$. This comparison alone does not distinguish multiplication from
+a threshold nonlinearity, because any saturating f--I curve makes
+$F(I_A+I_B)>F(I_A)+F(I_B)$; the controls below isolate the contribution of the
+voltage-dependent block.
 
-A proportional product model, $r=k\,r_A r_B$, accounts for the response surface
-with $R^2=0.934$ and correlation $0.969$ (Figure~\ref{fig:matrix}b,c). The
-residual is attributable to the exponential nonlinearity of the leaky
-integrate-and-fire f--I curve rather than to a failure of the mechanism. To
-confirm that the target structure is a product rather than a sum, we compared the
-two hypotheses directly: a product map is exactly rank-1 ($R^2=1.000$), whereas an
-additive map is not rank-1 ($R^2=0.941$) and requires a second component
-(Figure~\ref{fig:matrix}d).
+A one-parameter product model, $r=k\,r_A r_B$, accounts for the response surface
+with $R^2=0.934$ and correlation $0.969$ (Figure~\ref{fig:matrix}b,c). A
+three-parameter saturating function of the sum fits the same matrix better
+($R^2=0.986$; Table~\ref{tab:modelcomp}), and a saturating product reaches
+$R^2=0.962$. The output is therefore not an exact product: the f--I curve and
+synaptic saturation distort it, and a descriptive sum can mimic a product over
+a limited range. The product is a mechanistic approximation, not the best
+descriptive fit. To test whether the voltage-dependent block is nevertheless
+required for the interaction, we repeated the scan with $[\mathrm{Mg}]=0$, so
+that $B(V)=1$. The product fit collapsed to $R^2=0.169$, and the response became
+a saturating function of the sum (logistic-sum $R^2=0.61$;
+Figure~\ref{fig:S2}). A control with the block fixed at its resting value
+($B=0.13$) also produced a saturating sum ($R^2=0.985$), with no
+voltage-dependent gain. The block is therefore necessary for the
+voltage-dependent component of the interaction, even though the firing rate is
+not an exact product of the two input rates.
 
 \begin{table}[t]
 \centering
 \caption{\textbf{Steady-state response surface $r(r_A,r_B)$ in Hz.}
 Input A is delivered through NMDA, input B through AMPA.}
 \label{tab:matrix}
-\begin{tabular}{c|rrrrrr}
+\begin{tabular}{crrrrrr}
 \toprule
 $r_A$ $\backslash$ $r_B$ & 0 & 1 & 2 & 4 & 6 & 8\\
 \midrule
@@ -68,8 +80,8 @@ $r_A$ $\backslash$ $r_B$ & 0 & 1 & 2 & 4 & 6 & 8\\
 1 & 0.00 & 0.00 & 0.00 & 0.00 & 0.12 & 3.77\\
 2 & 0.00 & 0.00 & 0.00 & 0.03 & 2.00 & 12.7\\
 4 & 0.00 & 0.01 & 0.14 & 4.36 & 16.8 & 27.9\\
-6 & 0.19 & 1.43 & 5.35 & 18.0 & 28.6 & 37.0\\
-8 & 4.63 & 10.7 & 17.1 & 27.7 & 36.0 & 43.2\\
+6 & 0.19 & 1.43 & 5.35 & 18.0 & 28.6 & 36.9\\
+8 & 4.63 & 10.7 & 17.0 & 27.7 & 36.0 & 43.2\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -77,13 +89,30 @@ $r_A$ $\backslash$ $r_B$ & 0 & 1 & 2 & 4 & 6 & 8\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig2_matrix.pdf}
-\caption{\textbf{Multiplicative integration of two inputs.}
+\caption{\textbf{Approximate multiplicative integration of two inputs.}
 (a) Response surface of the Fokker--Planck model. (b) Product model
 $k\,r_A r_B$. (c) Correspondence between the two ($R^2=0.934$, correlation
-$0.969$). (d) Rank-1 test: a product map is exactly rank-1, whereas an additive
-map requires a second component.}
+$0.969$).}
 \label{fig:matrix}
 \end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Descriptive models of the static response matrix.}
+AIC, Akaike information criterion. The one-parameter product is the
+mechanistic approximation; the sum models are descriptive alternatives.}
+\label{tab:modelcomp}
+\begin{tabular}{lrrr}
+\toprule
+Model & Parameters & $R^2$ & AIC\\
+\midrule
+Product $k\,r_A r_B$ & 1 & 0.934 & 86.4\\
+Saturating product (Hill) & 3 & 0.962 & 70.9\\
+Logistic sum & 3 & 0.982 & 43.5\\
+Hill sum & 3 & 0.986 & 35.4\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection*{Averaging over the membrane-potential distribution is exact}
 
@@ -95,7 +124,8 @@ identical: the ratio $\langle B(V)\rangle/B(\langle V\rangle)$ ranged from 1.000
 to 1.020 across the working range and grew with the width of $P(V)$. More
 importantly, the effective current decomposes as
 $\langle B(E-V)\rangle=\langle B\rangle\langle E-V\rangle+\mathrm{cov}(B,E-V)$,
-and the covariance term contributed at most $1.7\%$ of the product of the means.
+and the covariance term was negative and contributed at most $1.7\%$ of the
+product of the means in magnitude.
 The interaction is therefore architectural---a product of averages---rather than a
 subtle statistical effect, which makes it robust to the details of the
 distribution.
@@ -110,17 +140,18 @@ parameters (Methods): head direction (60 cells), egocentric centre bearing
 We then drove the conjunctive-cell model with these inputs and compared its
 response with the product of the normalized marginals, $k f_A f_B$.
 
-The model reproduced the multiplicative structure for all pairings
+The model reproduced the approximate multiplicative structure for all pairings
 (Table~\ref{tab:trajectory}, Figure~\ref{fig:trajectory}): head
-direction$\times$centre bearing ($R^2=0.897$), centre
+direction$\times$centre bearing ($R^2=0.895$), centre
 bearing$\times$centre distance ($R^2=0.894$), and head
-direction$\times$grid ($R^2=0.892$), each with correlation $\approx0.97$. A
-triple conjunction, implemented as a cascade of two gates, reached $R^2=0.803$.
-Baselines were close to zero and peaks were physiological ($\sim$40--43~Hz).
+direction$\times$grid ($R^2=0.887$), each with correlation $\approx0.97$. A
+triple conjunction, implemented as a cascade of two gates, reached $R^2=0.780$.
+Baselines were low and peaks were 40--43~Hz, at the upper end of the published
+range.
 
 Two controls support the interpretation. First, the inputs were nearly
-independent on the trajectory (mutual correlations $-0.002$, $0.10$, and
-$0.018$), so the agreement with a product is not an artifact of correlated
+independent on the trajectory (mutual correlations $-0.002$, $0.018$, and
+$0.007$), so the agreement with a product is not an artifact of correlated
 stimuli. Second, the residual $\sim$11\% is explained by the finite nonlinearity
 of the f--I curve and by synaptic saturation at high rates, not by the
 multiplicative mechanism itself.
@@ -129,16 +160,17 @@ multiplicative mechanism itself.
 \centering
 \caption{\textbf{Conjunctive responses on a realistic trajectory.}
 $R^2$ and correlation are computed on 2-D response maps binned by the normalized
-inputs, relative to the product $k f_A f_B$.}
+inputs, relative to the product $k f_A f_B$. Peak is the maximum and baseline the
+median of the simulated rate over the trajectory.}
 \label{tab:trajectory}
 \begin{tabular}{lrrrr}
 \toprule
 Conjunction & Peak (Hz) & Baseline (Hz) & $R^2$ & corr\\
 \midrule
-HD $\times$ CB & 43.2 & 0.07 & 0.897 & 0.973\\
+HD $\times$ CB & 43.2 & 0.21 & 0.895 & 0.972\\
 CB $\times$ CD & 43.1 & 1.23 & 0.894 & 0.975\\
-HD $\times$ grid & 43.2 & 0.05 & 0.892 & 0.975\\
-HD $\times$ CB $\times$ CD (cascade) & 40.0 & 0.00 & 0.803 & 0.936\\
+HD $\times$ grid & 43.2 & 0.19 & 0.887 & 0.974\\
+HD $\times$ CB $\times$ CD (cascade) & 40.2 & 0.00 & 0.780 & 0.932\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -149,11 +181,81 @@ HD $\times$ CB $\times$ CD (cascade) & 40.0 & 0.00 & 0.803 & 0.936\\
 \caption{\textbf{Multiplication on realistic trajectories.}
 For each conjunction, the left panel shows the Fokker--Planck response map, the
 middle panel the product of the marginals, and the right panel the corresponding
-time series over the first 60~s (FP, solid; product, dashed).}
+time series over the first 60~s (FP, solid; product, dashed). Maps are binned
+into $20\times20$ bins of the normalized input rates; empty bins are black.}
 \label{fig:trajectory}
 \end{figure}
 
-\subsection*{Both inputs may be mixed, but multiplication requires asymmetry}
+\subsection*{A known mechanism, tested against conjunctive-cell tuning}
+
+The idea that a voltage-dependent conductance can multiply inputs is not new.
+Mel proposed that NMDA-mediated dendritic nonlinearities could implement
+pattern discrimination and multiplicative interactions in cortical neurons
+\citep{mel1993synaptic,mel1992nmda}; Kepecs and Raghavachari proposed that
+two-state membrane-potential fluctuations can gate information
+\citep{kepecs2007gating}; and Poleg-Polsky and Diamond demonstrated that NMDA
+receptors multiplicatively scale visual signals in retinal ganglion cells
+\citep{polegPolsky2016nmda}. What has been missing, to our knowledge, is a
+quantitative test of whether this principle accounts for the conjunctive cells
+of the MEC, whose tuning curves have been measured. We therefore did not fit the model to the
+conjunctive data. Instead, we chose the input tuning parameters from the same
+published recordings that define each cell type and asked whether the model
+reproduces the metrics used to describe those cells.
+
+Figure~\ref{fig:comparison} compares the model with the experimental values.
+For head direction, the model half-width is 55.5$^\circ$ (experiment
+52--58$^\circ$) and the mean vector length is 0.44 (experiment
+$0.42\pm0.01$). For centre bearing, the half-width is 59.7$^\circ$
+(55--65$^\circ$) and the MVL is 0.51 (0.51--0.55). The centre-distance slope is
+10~Hz/m, at the upper end of the published 5--10~Hz/m range; the analytic curve
+is linear by construction, whereas experimental fits give $R^2=0.6$--0.9
+because of noise and rate nonstationarity. For grid cells, the three modules
+have measured spacings of 0.39, 0.50, and 0.66~m (experiment 0.35--0.73~m),
+field areas of 442--456~cm$^2$ (326--709~cm$^2$), and gridness values of 0.85,
+0.77, and 0.55 on a $2\times2$~m rate map. The first two are well above the
+0.57 classification threshold; the third, the module with the largest spacing
+and fewest fields per unit area, is close to the threshold, consistent with the
+known difficulty of assigning grid scores to large-spacing cells in small
+arenas.
+
+The conjunctive predictions are equally direct. For HD$\times$CB, the amplitude
+of the HD tuning curve increased 4.5-fold from the lowest to the highest CB
+quintile (Figure~\ref{fig:comparison}e); across 144 model cell pairs the median
+increase was 4.2-fold, and every pair showed scaling. Hardcastle et al.\
+reported multiplicative scaling in 85/89 (96\%) of their conjunctive cells
+\citep{hardcastle2017multiplexed}. The model thus reproduces not only the
+existence of a conjunction but the way its components scale.
+
+Figure~\ref{fig:comparison}f summarizes seven metrics as model/experiment
+ratios. All lie within or at the edge of the published ranges. The largest
+discrepancy is the HD MVL (0.44 versus 0.42), a 5\% difference that is small
+compared with the spread across cells and studies (5th--95th percentile
+0.20--0.83). The agreement is not a consequence of fitting: the same input
+parameters were used for all conjunctions, and the only adjusted quantity was
+the pathway normalization $R^*$ (Methods).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig4_comparison.pdf}
+\caption{\textbf{The model reproduces the tuning metrics of MEC cell types.}
+(a) Head-direction tuning curve (model) with the experimental half-width range
+(52--58$^\circ$; \citealp{sargolini2006conjunctive}) and MVL
+($0.42\pm0.01$; \citealp{long2024allocentric}). (b) Centre-bearing tuning
+curve with the experimental half-width (55--65$^\circ$) and MVL (0.51--0.55;
+\citealp{long2024allocentric}). (c) Centre-distance tuning curve; grey lines
+show the experimental slope range (5--10~Hz/m). (d) Model grid rate map for
+module~1 ($\lambda=0.35$~m) on a $2\times2$~m arena; inset, gridness for the
+three modules; dashed line, classification threshold (0.57;
+\citealp{hardcastle2017multiplexed}). (e) HD tuning conditioned on CB
+quintiles for the HD$\times$CB conjunctive cell; the amplitude grows 4.5-fold
+from the lowest to the highest CB quintile, matching the multiplicative
+scaling reported in 85/89 cells (\citealp{hardcastle2017multiplexed}).
+(f) Model values relative to the midpoint of the published experimental
+ranges for seven tuning metrics; the dashed line is equality.}
+\label{fig:comparison}
+\end{figure}
+
+\subsection*{Both inputs may be mixed, but the interaction requires asymmetry}
 
 The minimal model assigns NMDA to input A and AMPA to input B. In reality both
 pathways are likely to carry both receptor types. We therefore generalized the
@@ -164,29 +266,32 @@ The answer is yes, but only when the two inputs differ in receptor composition.
 If both inputs have the same AMPA:NMDA ratio, the total conductance depends only
 on the sum of the two drives, so the response is a function of $r_A+r_B$ and the
 product is impossible. To test this, we measured the variation of the response
-along antidiagonals $r_A+r_B=\text{const}$ (coefficient of variation, CV): an
-additive system is constant along such antidiagonals (CV$\approx0$), whereas a
-multiplying system is not.
+along antidiagonals $r_A+r_B=\text{const}$ (coefficient of variation, CV): a
+purely additive system is constant along such antidiagonals, whereas a
+non-additive interaction is not. The diagonal CV is small but nonzero because
+the AMPA and NMDA open fractions saturate with different time constants.
 
 Figure~\ref{fig:dual} and Table~\ref{tab:dual} show the result. Along the
 diagonal of equal compositions the CV was $0.02$--$0.09$, i.e.\ the system was
-effectively additive. Off the diagonal the CV rose to as much as $0.55$,
-indicating strong interaction. The interaction was maximal when one input was
+nearly additive. Off the diagonal the CV rose to as much as $0.55$, indicating
+a strong non-additive interaction. The interaction was maximal when one input was
 predominantly AMPA (the linear gate) and the other predominantly NMDA (the
 voltage-dependent signal). The asymmetry requirement was not stringent: adding a
 small AMPA component to the signal (10\% of its conductance) left the interaction
 essentially intact (CV $0.50$), whereas adding NMDA to the gate degraded it more
-readily (CV $0.12$ at 10\%), consistent with the gate needing to remain linear.
+readily (CV $0.35$ at 25\% and $0.12$ at 75\%), consistent with the gate needing
+to remain linear.
 
 \begin{table}[t]
 \centering
 \caption{\textbf{Interaction between two mixed inputs.}
 Entries are the coefficient of variation of the response along
 $r_A+r_B=\text{const}$ for different NMDA fractions in inputs A and B
-($0$ = pure AMPA, $1$ = pure NMDA). The diagonal (equal composition) is additive;
-the off-diagonal (different composition) multiplies.}
+($0$ = pure AMPA, $1$ = pure NMDA). The diagonal (equal composition) is nearly
+additive; the off-diagonal (different composition) shows a strong non-additive
+interaction.}
 \label{tab:dual}
-\begin{tabular}{c|ccccc}
+\begin{tabular}{cccccc}
 \toprule
  & \multicolumn{5}{c}{NMDA fraction, input B}\\
 NMDA fraction, input A & 0.00 & 0.25 & 0.50 & 0.75 & 1.00\\
@@ -202,13 +307,14 @@ NMDA fraction, input A & 0.00 & 0.25 & 0.50 & 0.75 & 1.00\\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figs/fig4_dual.pdf}
-\caption{\textbf{Multiplication requires asymmetric receptor composition.}
+\includegraphics[width=\linewidth]{figs/fig5_dual.pdf}
+\caption{\textbf{A strong interaction requires asymmetric receptor composition.}
 (a) Interaction (CV along $r_A+r_B=\text{const}$) as a function of the NMDA
-fraction in each input; the diagonal is additive, the off-diagonal multiplies.
-(b) Response along a fixed input sum: a symmetric composition is nearly flat,
-whereas asymmetric compositions vary strongly. (c) The same contrast across
-several input sums (solid, asymmetric; dashed, symmetric).}
+fraction in each input; the diagonal is nearly additive, the off-diagonal shows
+a strong interaction. (b) Response along a fixed input sum: a symmetric
+composition is weakly curved, whereas asymmetric compositions vary strongly.
+(c) The same contrast across several input sums (solid, asymmetric; dashed,
+symmetric).}
 \label{fig:dual}
 \end{figure}
 
@@ -218,26 +324,29 @@ The mechanism operates under two conditions. First, the inputs must remain
 subthreshold: if input B alone drives the cell above threshold, the response
 saturates on B and the conjunction degenerates into a sum. In the working regime
 this condition is well satisfied (input B alone $<0.3\Hz$ at a peak of
-$43\Hz$). Second, the stimulus must vary more slowly than the membrane time
-constant $\tau_m=10$~ms, so that the quasi-stationary distribution is
-appropriate. For a receptive field of $\sim$10~cm and running speeds of
-0.1--0.5~m/s, the stimulus time scale is 0.2--1~s, two orders of magnitude
-larger than $\tau_m$.
+$43\Hz$). Second, the stimulus must vary slowly compared with the membrane and
+NMDA time constants, $\max(\tau_m,\tau_{\mathrm{NMDA}})\approx50$~ms, because the
+synaptic open fractions are evaluated at steady state. For a receptive field of
+$\sim$10~cm and running speeds of 0.1--0.5~m/s, the stimulus time scale is
+0.2--1~s, 4--20 times larger than 50~ms.
 
-We verified both conditions. The stationary Fokker--Planck solution agrees with
+We verified these conditions. The stationary Fokker--Planck solution agrees with
 the analytic solution for the leaky integrate-and-fire neuron to within 0.1\%
 over the full range 0--64~Hz (Figure~\ref{fig:validation}a). Across the
-physiological range of running speeds, the quality of multiplication was
-essentially unchanged: $R^2$ was 0.898, 0.894, and 0.880 for
-head-direction$\times$centre-bearing at 0.1, 0.25, and 0.5~m/s, respectively, with
-similar values for the other conjunctions (Figure~\ref{fig:validation}b).
+physiological range of running speeds, the quality of the approximate product
+remained high: $R^2$ was 0.891, 0.880, and 0.869 for
+head-direction$\times$centre-bearing at 0.1, 0.25, and 0.5~m/s, respectively,
+with similar values for the other conjunctions (0.88, 0.86, and 0.83 for
+centre-bearing$\times$centre-distance; 0.88, 0.87, and 0.86 for
+head-direction$\times$grid; Figure~\ref{fig:validation}b).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{figs/fig5_validation.pdf}
+\includegraphics[width=0.9\linewidth]{figs/fig6_validation.pdf}
 \caption{\textbf{Validation and robustness.}
 (a) Steady-state f--I curve of the Fokker--Planck model (points) and the analytic
-solution for the leaky integrate-and-fire neuron (line). (b) Quality of
-multiplication across the physiological range of running speeds.}
+solution for the leaky integrate-and-fire neuron (line); the validation uses
+$\sigma_I=0.4~\mu\mathrm{A\,ms^{1/2}/cm^2}$. (b) Quality of the approximate
+product across the physiological range of running speeds.}
 \label{fig:validation}
 \end{figure}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{65}
+\begin{thebibliography}{71}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -224,6 +224,13 @@ Craig~E. Jahr and Charles~F. Stevens.
   1990.
 \newblock \doi{10.1523/JNEUROSCI.10-09-03178.1990}.
 
+\bibitem[Kepecs and Raghavachari(2007)]{kepecs2007gating}
+Adam Kepecs and Sridhar Raghavachari.
+\newblock Gating information by two-state membrane potential fluctuations.
+\newblock \emph{Journal of Neurophysiology}, 97\penalty0 (4):\penalty0
+  3015--3023, 2007.
+\newblock \doi{10.1152/jn.01242.2006}.
+
 \bibitem[LaChance et~al.(2019)LaChance, Todd, and Taube]{lachance2019sense}
 Patrick~A. LaChance, Trevor~P. Todd, and Jeffrey~S. Taube.
 \newblock A sense of space in postrhinal cortex.
@@ -268,6 +275,19 @@ W.~Hamish Mehaffey, Brent Doiron, Leonard Maler, and Ray~W. Turner.
   9968--9977, 2005.
 \newblock \doi{10.1523/JNEUROSCI.2682-05.2005}.
 
+\bibitem[Mel(1992)]{mel1992nmda}
+Bartlett~W. Mel.
+\newblock {NMDA}-based pattern discrimination in a modeled cortical neuron.
+\newblock \emph{Neural Computation}, 4\penalty0 (4):\penalty0 502--517, 1992.
+\newblock \doi{10.1162/neco.1992.4.4.502}.
+
+\bibitem[Mel(1993)]{mel1993synaptic}
+Bartlett~W. Mel.
+\newblock Synaptic integration in an excitable dendritic tree.
+\newblock \emph{Journal of Neurophysiology}, 70\penalty0 (3):\penalty0
+  1086--1101, 1993.
+\newblock \doi{10.1152/jn.1993.70.3.1086}.
+
 \bibitem[Monyer et~al.(1994)Monyer, Burnashev, Laurie, Sakmann, and
   Seeburg]{monyer1994}
 H.~Monyer, N.~Burnashev, D.J. Laurie, B.~Sakmann, and P.H. Seeburg.
@@ -283,6 +303,15 @@ L.~Nowak, P.~Bregestovski, P.~Ascher, A.~Herbet, and A.~Prochiantz.
   neurones.
 \newblock \emph{Nature}, 307\penalty0 (5950):\penalty0 462--465, 1984.
 \newblock \doi{10.1038/307462a0}.
+
+\bibitem[Otmakhova et~al.(2002)Otmakhova, Otmakhov, and
+  Lisman]{otmakhova2002pathway}
+Nonna~A. Otmakhova, Nikolai Otmakhov, and John~E. Lisman.
+\newblock Pathway-specific properties of {AMPA} and {NMDA}-mediated
+  transmission in {CA1} hippocampal pyramidal cells.
+\newblock \emph{The Journal of Neuroscience}, 22\penalty0 (4):\penalty0
+  1199--1207, 2002.
+\newblock \doi{10.1523/JNEUROSCI.22-04-01199.2002}.
 
 \bibitem[Palmer et~al.(2014)Palmer, Shai, Reeve, Anderson, Paulsen, and
   Larkum]{palmer2014}
@@ -300,6 +329,12 @@ P.~Paoletti, C.~Bellone, and Q.~Zhou.
   383--400, 2013.
 \newblock \doi{10.1038/nrn3504}.
 
+\bibitem[Pe{\~n}a and Konishi(2001)]{pena2001auditory}
+Jos{\'e}~L. Pe{\~n}a and Masakazu Konishi.
+\newblock Auditory spatial receptive fields created by multiplication.
+\newblock \emph{Science}, 292\penalty0 (5515):\penalty0 249--252, 2001.
+\newblock \doi{10.1126/science.1059201}.
+
 \bibitem[Poirazi and Mel(2001)]{poirazi2001}
 P.~Poirazi and B.W. Mel.
 \newblock Impact of active dendrites and structural plasticity on the memory
@@ -312,6 +347,13 @@ Panayiota Poirazi, Terrence Brannon, and Bartlett~W. Mel.
 \newblock Pyramidal neuron as two-layer neural network.
 \newblock \emph{Neuron}, 37\penalty0 (6):\penalty0 989--999, 2003.
 \newblock \doi{10.1016/S0896-6273(03)00149-1}.
+
+\bibitem[Poleg-Polsky and Diamond(2016)]{polegPolsky2016nmda}
+Alon Poleg-Polsky and Jeffrey~S. Diamond.
+\newblock {NMDA} receptors multiplicatively scale visual signals and enhance
+  directional motion discrimination in retinal ganglion cells.
+\newblock \emph{Neuron}, 89\penalty0 (6):\penalty0 1277--1290, 2016.
+\newblock \doi{10.1016/j.neuron.2016.02.013}.
 
 \bibitem[Polsky et~al.(2004)Polsky, Mel, and Schiller]{polsky2004}
 Alon Polsky, Bartlett~W. Mel, and Jackie Schiller.

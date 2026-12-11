@@ -37,18 +37,22 @@ validation in `fp/validate_physio.py` uses `dV = 0.005 mV`.
 
 For the Ornstein--Uhlenbeck process with diffusion coefficient
 `D = sigma_I^2 / (2 C_m^2)` and membrane time constant `tau_m`, the stationary
-standard deviation of the membrane potential is `sigma_V = sqrt(D * tau_m)`, not
-`sqrt(2 D tau_m)`. Confusing the two gives an apparent 40% discrepancy against the
-analytic rate.
+standard deviation of the membrane potential is `sigma_V = sqrt(D * tau_m)`. The
+standard analytic LIF formula (Brunel 2000) instead uses the noise parameter
+`sqrt(2 D tau_m)`, which is larger by `sqrt(2)`. The two quantities must not be
+confused: the FP solution is compared with the analytic formula using the latter,
+while the physical stationary s.d. is the former.
 
 ## Dynamic solver
 
 `simulate_dynamic` uses a fully implicit upwind finite-volume scheme. The matrix
 `I - dt L` is an M-matrix, so the scheme is unconditionally stable and conserves
-mass and positivity for any time step. Accuracy is controlled by `dt`, not
-stability: `dt <= 1-2 ms` reproduces the stationary rate to <1%, whereas
-`dt = 5 ms` underestimates it by about 10% and `dt = 10 ms` by about 25%. All
-trajectory simulations therefore use `dt <= 1 ms`.
+mass and positivity for any time step. The synaptic open fractions are integrated
+with the same `dt`, so the solver tests both the membrane and the synaptic
+quasi-static approximations. Accuracy is controlled by `dt`, not stability:
+`dt <= 1-2 ms` reproduces the stationary rate to <1%, whereas `dt = 5 ms`
+underestimates it by about 10% and `dt = 10 ms` by about 25%. All trajectory
+simulations therefore use `dt <= 1 ms`.
 
 ## Quasi-static approximation
 

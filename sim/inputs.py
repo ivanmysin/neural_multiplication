@@ -28,7 +28,7 @@ import numpy as np
 # Defaults (DEFAULT — replace once docs/physiology-parameters.md exists)
 # --------------------------------------------------------------------------- #
 DEFAULT_PARAMS = {
-    "hd":  {"peak_hz": 30.0, "baseline_hz": 0.5, "kappa": 3.0},
+    "hd":  {"peak_hz": 7.0, "baseline_hz": 1.0, "kappa": 1.6},
     "cb":  {"peak_hz": 12.0, "baseline_hz": 0.2, "kappa": 3.0},
     "cd":  {"peak_hz": 8.0,  "baseline_hz": 0.2, "slope_hz_per_m": 6.0},
     "grid": {"peak_hz": 25.0, "kappa_g": 15.0,

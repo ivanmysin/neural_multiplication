@@ -26,7 +26,7 @@ def parse_entries(text: str):
 
 def main():
     files = [HERE / "refs-intro.bib", HERE / "refs-discussion.bib",
-             HERE / "core_extra.bib"]
+             HERE / "refs-gain.bib", HERE / "core_extra.bib"]
     seen, order = {}, []
     for f in files:
         if not f.exists():

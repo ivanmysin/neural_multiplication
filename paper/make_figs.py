@@ -25,7 +25,7 @@ FIG = Path("paper/figs"); PREV = FIG / "preview"
 FIG.mkdir(parents=True, exist_ok=True); PREV.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
-    "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
+    "font.size": 9.5, "axes.titlesize": 10.5, "axes.labelsize": 9.5,
     "axes.spines.top": False, "axes.spines.right": False,
     "figure.dpi": 150, "savefig.dpi": 300, "pdf.fonttype": 42,
     "font.family": "DejaVu Sans",
@@ -103,7 +103,7 @@ def fig2_matrix():
     r2 = 1 - np.sum((y - pred.ravel()) ** 2) / np.sum((y - y.mean()) ** 2)
     corr = np.corrcoef(X, y)[0, 1]
 
-    fig, axes = plt.subplots(1, 4, figsize=(9.2, 2.5))
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.5))
     for ax, mat, title in [(axes[0], M, "(a) FP model"),
                            (axes[1], pred, f"(b) $k\\,r_A r_B$\n$R^2$={r2:.3f}")]:
         im = ax.imshow(mat, origin="lower", aspect="auto", cmap="viridis",
@@ -121,18 +121,6 @@ def fig2_matrix():
     ax.set_xlabel("FP model, Hz"); ax.set_ylabel("$k\\,r_A r_B$, Hz")
     ax.set_title(f"(c) corr={corr:.3f}")
 
-    # (d) product vs additive rank-1 test on analytic maps
-    ax = axes[3]
-    prod_r1, add_r1 = 1.0, 0.94
-    if Path("data/analytic_maps.npz").exists():
-        import json as _json
-        rt = np.load("data/analytic_maps.npz", allow_pickle=True)["static_rank_test"]
-        rt = _json.loads(str(rt)) if isinstance(rt, (str, np.ndarray)) else rt
-        prod_r1 = float(rt["r2_rank1_product"]); add_r1 = float(rt["r2_rank1_additive"])
-    ax.bar(["product", "additive"], [prod_r1, add_r1], color=[TEAL, RED], width=0.6)
-    ax.set_ylim(0, 1.05); ax.set_ylabel("rank-1 $R^2$")
-    ax.set_title("(d) target structure")
-    ax.axhline(1.0, color=GREY, ls="--", lw=0.6)
     fig.tight_layout()
     save(fig, "fig2_matrix")
 
@@ -216,7 +204,7 @@ def fig4_dual():
     ax.set_xlabel("input A, Hz"); ax.set_ylabel("rate, Hz")
     ax.set_title("(c) asymmetric vs additive"); ax.legend(frameon=False, fontsize=6)
     fig.tight_layout()
-    save(fig, "fig4_dual")
+    save(fig, "fig5_dual")
 
 
 # --------------------------------------------------------------------------- #
@@ -282,7 +270,9 @@ def fig5_validation():
         u = np.linspace(y0, y1, 4000)
         return 1e3 / (trp + tau * np.sqrt(np.pi) * np.trapezoid(erfcx(-u), u))
     mu = p.E_L + Ivals / p.g_L
-    sig = np.sqrt(p.D * p.tau_m)
+    # The standard Brunel formula uses the noise parameter sigma with
+    # sigma^2 = 2 D tau_m; the stationary voltage s.d. is sqrt(D tau_m).
+    sig = np.sqrt(2.0 * p.D * p.tau_m)
     an = np.array([analytic(m, sig, p.tau_m, p.tau_rp) for m in mu])
 
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.6))
@@ -301,17 +291,90 @@ def fig5_validation():
                               ("HD_x_grid", "HD×grid", TEAL)]:
             y = [r["types"][key]["metrics"]["r2"] for r in d["runs"]]
             ax.plot(sp, y, "-o", color=col, label=lab)
-        ax.set_xlabel("running speed (m/s)"); ax.set_ylabel(r"$R^2$ vs product")
+        ax.set_xlabel("running speed (m/s)"); ax.set_ylabel(r"$R^2$ vs approximate product")
         ax.set_title("(b) physiological speeds"); ax.legend(frameon=False, fontsize=7)
         ax.set_ylim(0, 1.0)
     fig.tight_layout()
-    save(fig, "fig5_validation")
+    save(fig, "fig6_validation")
+
+
+def fig4_comparison():
+    """Model-vs-experiment comparison figure (see make_comparison_fig.py)."""
+    from make_comparison_fig import main as _main
+    _main()
+
+
+# --------------------------------------------------------------------------- #
+def figS2_controls():
+    """Supplementary control: remove the voltage dependence of the Mg block."""
+    from scipy.optimize import curve_fit
+
+    r = np.array([0, 1, 2, 4, 6, 8.0])
+    A, B = np.meshgrid(r, r, indexing="ij")
+    x, y = A.ravel(), B.ravel()
+
+    def matrix(p):
+        return np.array([[population_rate(a, b, p) for b in r] for a in r])
+
+    def r2(z, pred):
+        return float(1 - np.sum((z - pred) ** 2) / np.sum((z - z.mean()) ** 2))
+
+    def logistic(X, R, s0, w):
+        a, b = X
+        return R / (1 + np.exp(-(a + b - s0) / w))
+
+    def product_r2(z):
+        k = (x * y @ z) / ((x * y) @ (x * y))
+        return r2(z, k * x * y)
+
+    def sum_r2(z):
+        popt, _ = curve_fit(logistic, (x, y), z, p0=[60, 8, 2], maxfev=20000)
+        return r2(z, logistic((x, y), *popt))
+
+    p = make_conj_params()
+    M = matrix(p)
+    p_fixed = make_conj_params()
+    p_fixed.B = lambda V: np.full_like(np.asarray(V, dtype=float), 0.13)
+    M_fixed = matrix(p_fixed)
+    p_mg = make_conj_params()
+    p_mg.Mg = 0.0
+    M_mg = matrix(p_mg)
+
+    conditions = [("B(V)", M), ("B fixed", M_fixed), ("[Mg]=0", M_mg)]
+    prod = [product_r2(m.ravel()) for _, m in conditions]
+    summ = [sum_r2(m.ravel()) for _, m in conditions]
+
+    fig = plt.figure(figsize=(7.4, 2.5))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.25], wspace=0.55)
+    for k, (name, mat) in enumerate(conditions[:2]):
+        ax = fig.add_subplot(gs[0, k])
+        im = ax.imshow(mat, origin="lower", aspect="auto", cmap="viridis",
+                       vmin=0, vmax=45,
+                       extent=[-0.5, len(r) - 0.5, -0.5, len(r) - 0.5])
+        ax.set_xticks(range(len(r))); ax.set_xticklabels([f"{v:.0f}" for v in r])
+        ax.set_yticks(range(len(r))); ax.set_yticklabels([f"{v:.0f}" for v in r])
+        ax.set_xlabel("input B (AMPA), Hz"); ax.set_ylabel("input A (NMDA), Hz")
+        ax.set_title(f"({chr(97+k)}) {name}")
+        fig.colorbar(im, ax=ax, fraction=0.046, label="Hz")
+
+    ax = fig.add_subplot(gs[0, 2])
+    xs = np.arange(len(conditions)); w = 0.36
+    ax.bar(xs - w / 2, prod, width=w, color=BLUE, label="product")
+    ax.bar(xs + w / 2, summ, width=w, color=RED, label="saturating sum")
+    ax.set_xticks(xs); ax.set_xticklabels([c[0] for c in conditions])
+    ax.set_ylim(0, 1.05); ax.set_ylabel("$R^2$")
+    ax.set_title("(c) descriptive fits")
+    ax.legend(frameon=False, fontsize=7)
+    fig.tight_layout()
+    save(fig, "figS2_controls")
 
 
 if __name__ == "__main__":
     fig1_mechanism()
     fig2_matrix()
     fig3_trajectory()
+    fig4_comparison()
     fig4_dual()
     figS1_inputs()
+    figS2_controls()
     fig5_validation()

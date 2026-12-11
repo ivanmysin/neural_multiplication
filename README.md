@@ -1,8 +1,8 @@
-# NMDA-gated multiplication in medial entorhinal conjunctive cells
+# NMDA-gated multiplicative gain modulation in medial entorhinal conjunctive cells
 
 Code and manuscript for the preprint
 
-> **NMDA receptor gating implements multiplicative integration in medial
+> **NMDA receptor gating implements multiplicative gain modulation in medial
 > entorhinal conjunctive cells**
 
 The repository contains the Fokker--Planck model, the conjunctive-cell
@@ -18,7 +18,9 @@ requires a nonlinear interaction. We show that the voltage-dependent Mg$^{2+}$
 block of the NMDA receptor provides it: an input arriving through AMPA
 depolarizes the cell and relieves the block, so an input arriving through NMDA is
 amplified in proportion to the first input. The firing rate then becomes
-proportional to the product of the two inputs. The model is a Fokker--Planck
+approximately proportional to the product of the two inputs. The output is an
+approximation: a descriptive saturating-sum model fits it better, but removing
+the Mg block collapses the interaction. The model is a Fokker--Planck
 description of a population of leaky integrate-and-fire neurons in physiological
 units, which averages the voltage-dependent conductance exactly over the
 membrane-potential distribution.
@@ -27,11 +29,13 @@ membrane-potential distribution.
 
 | Result | Value |
 |---|---|
-| Static response matrix vs product | $R^2 = 0.93$ |
+| Static response matrix, product fit (approximate) | $R^2 = 0.93$ |
+| Mg block removed ($[\mathrm{Mg}]=0$) | product fit collapses to $R^2 = 0.17$ |
 | Trajectory maps (HD×CB, CB×CD, HD×grid) | $R^2 \approx 0.89$ |
-| Triple conjunction (cascade) | $R^2 = 0.80$ |
+| Triple conjunction (cascade) | $R^2 = 0.78$ |
+| Experimental tuning metrics (HD/CB width and MVL, CD slope, gridness, field size) | reproduced within or at the edge of published ranges |
 | Multiplication requires asymmetric AMPA:NMDA composition | symmetric inputs are additive |
-| Robust across physiological running speeds (0.1–0.5 m/s) | $R^2$ unchanged |
+| Across physiological running speeds (0.1–0.5 m/s) | $R^2$ remains 0.83–0.89 |
 
 ## Repository layout
 

@@ -1,21 +1,26 @@
-Conjunctive cells in the medial entorhinal cortex respond to combinations of
-spatial variables, and their firing is well described by the product of the
-corresponding tuning curves. Because chemical synapses sum currents, a product
-requires a nonlinear interaction between the two input pathways. We show that a
-single physiological mechanism is sufficient: the voltage-dependent magnesium
-block of the NMDA receptor. An input arriving through AMPA depolarizes the cell
-and relieves the block; an input arriving through NMDA is therefore amplified in
-proportion to the first input, so the firing rate becomes proportional to the
-product of the two inputs. We model the population with a Fokker--Planck equation
-for the membrane-potential distribution of leaky integrate-and-fire neurons in
-physiological units, which averages the voltage-dependent conductance exactly over
-the distribution. The model reproduces multiplicative integration with $R^2=0.93$
-on a static response matrix and $R^2\approx0.89$ on realistic foraging
-trajectories for three conjunctive cell types. We further show that both inputs
-may carry AMPA and NMDA components, but that multiplication requires their
-receptor compositions to differ; identical compositions produce additive
-summation. The effect is robust across physiological running speeds and fails only
-when the inputs become suprathreshold or the stimulus varies faster than the
-membrane time constant. The mechanism accounts for the coexistence of conjunctive
-cell types, for their supralinear responses, and yields testable predictions for
+Conjunctive cells in medial entorhinal cortex combine spatial variables, and
+their firing is well described by the product of tuning curves. Synapses sum
+currents, so a product requires a nonlinear interaction between the two input
+pathways. NMDA-receptor gating has been proposed as a mechanism for
+multiplicative gain modulation, but whether it accounts for conjunctive cells
+remains untested. We show that the voltage-dependent
+magnesium block provides a graded gain control: an AMPA input relieves the
+block, so an NMDA input is amplified in proportion to it, making the rate
+approximately multiplicative. We model the population with a
+Fokker--Planck equation for the membrane-potential distribution of leaky
+integrate-and-fire neurons. The model reproduces approximate multiplicative
+integration ($R^2=0.93$ statically, $0.89$ on trajectories) and the
+half-widths and mean vector lengths of head-direction and centre-bearing cells,
+the centre-distance slope, grid spacing, field size and gridness, and the
+multiplicative scaling of head-direction tuning by centre bearing (85/89
+cells). A saturating-sum model fits the static output better than a
+one-parameter product, so the product is an approximation shaped by the f--I
+nonlinearity; removing
+the block's voltage dependence weakens the interaction, and removing
+Mg$^{2+}$ collapses it. Both inputs may carry
+both receptor types, but multiplication requires their compositions to differ;
+identical compositions are nearly additive. The effect is robust across running
+speeds and requires subthreshold inputs and stimuli slower than the membrane and
+NMDA time constants. The model offers a unified account of conjunctive cell
+types and their supralinear responses, and predicts the effects of
 NMDA-receptor blockade and hyperpolarization.

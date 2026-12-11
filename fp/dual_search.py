@@ -29,7 +29,7 @@ def run_case(label, p, gA_A, gN_A, gA_B, gN_B, verbose=True):
     if verbose:
         print(f"\n{label}")
         print(f"  gA_A={gA_A:.2f} gN_A={gN_A:.2f} | gA_B={gA_B:.2f} gN_B={gN_B:.2f}")
-        print(f"  product R2={met['product_r2']:+.3f}  INTERACTION={met['interaction_frac']:+.4f}"
+        print(f"  product R2={met['product_r2']:+.3f}  CV={met['acv']:+.4f}"
               f" (0=аддитивно, >0=взаимодействие)  base={met['base_hz']:.2f} Hz"
               f"  peak={met['peak_hz']:.1f} Hz")
         print("      " + " ".join(f"{b:6.0f}" for b in RBS))
@@ -84,17 +84,17 @@ def h3_partial_grid():
                                 RAS, RBS)
             results.append((bA, bB, gA_A, gN_A, gA_B, gN_B, met))
     # печатаем таблицу product R2
-    print("\n INTERACTION FRACTION (0=аддитивно, >0=взаимодействие):")
+    print("\n MEAN CV ALONG ANTIDIAGONALS (0=аддитивно, >0=взаимодействие):")
     print("        " + " ".join(f"bB={b:.2f}" for b in bvals))
     for bA in bvals:
         row = [r for r in results if abs(r[0] - bA) < 1e-9]
-        print(f" bA={bA:.2f} " + " ".join(f"{r[6]['interaction_frac']:7.3f}" for r in row))
+        print(f" bA={bA:.2f} " + " ".join(f"{r[6]['acv']:7.3f}" for r in row))
     print("\n product R2 (справочно):")
     print("        " + " ".join(f"bB={b:.2f}" for b in bvals))
     for bA in bvals:
         row = [r for r in results if abs(r[0] - bA) < 1e-9]
         print(f" bA={bA:.2f} " + " ".join(f"{r[6]['product_r2']:7.3f}" for r in row))
-    best = max(results, key=lambda r: (r[6]["interaction_frac"] if np.isfinite(r[6]["interaction_frac"]) else -9))
+    best = max(results, key=lambda r: (r[6]["acv"] if np.isfinite(r[6]["acv"]) else -9))
     print(f"\n Наибольшее взаимодействие: bA={best[0]} bB={best[1]} -> {best[6]}")
     return results
 
@@ -107,12 +107,12 @@ def h4_offcenter():
     print("=" * 70)
     p = make_conj_params()
     # базовый асимметричный: A=gN 0.2, B=gA 0.5
-    print(" INTERACTION: лепта AMPA в A (gA_A) x лепта NMDA в B (gN_B):")
+    print(" MEAN CV: доля AMPA в A (gA_A) x доля NMDA в B (gN_B):")
     for gA_A in [0.0, 0.05, 0.1, 0.2]:
         line = []
         for gN_B in [0.0, 0.02, 0.05, 0.1]:
             met = conjunctivity(matrix(RAS, RBS, p, gA_A, 0.2, 0.5, gN_B), RAS, RBS)
-            line.append(f"{met['interaction_frac']:6.3f}")
+            line.append(f"{met['acv']:6.3f}")
         print(f"   gA_A={gA_A:.2f}: " + " ".join(line))
     return None
 

@@ -75,7 +75,7 @@ class PhysioParams:
 
     # --- кинетика синапсов (для перевода частоты в фракцию открытых каналов) ---
     tau_AMPA: float = 2.0   # мс
-    tau_NMDA: float = 80.0  # мс
+    tau_NMDA: float = 50.0  # мс
     tau_GABA: float = 5.0   # мс
 
     # --- Mg-блок ---
@@ -83,7 +83,7 @@ class PhysioParams:
     gamma_Mg: float = 0.062  # 1/мВ
 
     # --- шум и тонический вход ---
-    sigma_I: float = 0.15   # мкА/см² (шум тока)
+    sigma_I: float = 0.30   # мкА·мс^0.5/см² (амплитуда белого шума)
     I_inj: float = 0.0      # мкА/см² (тонический деполяризующий ток)
 
     # --- численная сетка ---
@@ -134,6 +134,13 @@ def steady_fraction(rate_hz, tau_ms: float) -> np.ndarray:
     r = np.asarray(rate_hz, dtype=float) / 1000.0  # 1/мс
     tr = tau_ms * r
     return tr / (1.0 + tr)
+
+
+def _synaptic_step(s: float, rate_hz: float, tau_ms: float, dt_ms: float) -> float:
+    """Точное решение ds/dt = -s/tau + r(1-s) на шаге dt при постоянном r."""
+    r = rate_hz / 1000.0
+    s_inf = r * tau_ms / (1.0 + r * tau_ms)
+    return s_inf + (s - s_inf) * np.exp(-dt_ms * (1.0 / tau_ms + r))
 
 
 # ---------------------------------------------------------------------------
@@ -329,7 +336,9 @@ def simulate_dynamic(rate_A_t, rate_B_t, p: PhysioParams, dt: float = 0.02,
 
         (I − dt·L) P^{n+1} = P^n + dt·ν(t−τ_rp)·e_reset/ΔV,
 
-    где `L` — оператор `dP/dt = L P` (адвекция + диффузия, §2.3). Матрица
+    где `L` — оператор `dP/dt = L P` (адвекция + диффузия, §2.3). Фракции
+    открытых каналов s_A, s_B, s_G интегрируются явным Эйлером с тем же dt.
+    Матрица
     `I − dt·L` — **M-матрица**: диагональ >0, внедиагональные ≤0, обратная
     неотрицательна. Поэтому схема **безусловно устойчива** (любое CFL/Куранте,
     включая большие скорости и малый dt) и **сохраняет массу** и положительность.
@@ -360,9 +369,12 @@ def simulate_dynamic(rate_A_t, rate_B_t, p: PhysioParams, dt: float = 0.02,
     i_res = int(round((p.V_reset - V[0]) / dV))
     i_res = min(max(i_res, 0), n - 2)
 
+    # Integrate the synaptic open fractions together with P(V,t).  The
+    # steady-state fractions are used only to initialize the first step.
+    s_A, s_B, s_G = synaptic_fractions(a_rate[0], b_rate[0], p, rate_G_t[0])
+    tau_A = p.tau_NMDA if (mode_A == "nmda" and p.g_NMDA > 0) else p.tau_AMPA
     nu_out = np.zeros(T)
     for t in range(T):
-        s_A, s_B, s_G = synaptic_fractions(a_rate[t], b_rate[t], p, rate_G_t[t])
         a = drift(V, p, s_A=s_A, s_B=s_B, s_G=s_G, mode_A=mode_A)  # мВ/мс
 
         low, diag, up = _flux_operator(V, a, D, dV)   # L: dP/dt = L P
@@ -399,4 +411,9 @@ def simulate_dynamic(rate_A_t, rate_B_t, p: PhysioParams, dt: float = 0.02,
         nu_hist = np.concatenate([nu_hist[1:], np.array([nu_now])])
         P = P_new
         nu_out[t] = nu_now
+
+        # synaptic kinetics (exact exponential update; stable for any dt)
+        s_A = _synaptic_step(s_A, a_rate[t], tau_A, dt)
+        s_B = _synaptic_step(s_B, b_rate[t], p.tau_AMPA, dt)
+        s_G = _synaptic_step(s_G, rate_G_t[t], p.tau_GABA, dt)
     return 1000.0 * nu_out, (P, p_r, nu_hist)
